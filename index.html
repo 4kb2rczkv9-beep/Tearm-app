@@ -534,7 +534,7 @@
   .mem-count{margin-left:auto;font-size:11px;font-weight:800;color:#A9805A;font-variant-numeric:tabular-nums}
   .mem-count+.pill{margin-left:6px}
   .invite-card{padding:16px 15px 14px;text-align:center}
-  .code{font-size:31px;font-weight:800;letter-spacing:7px;padding-left:7px;font-variant-numeric:tabular-nums}
+  .code{font-size:31px;font-weight:800;letter-spacing:7px;padding-left:7px;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
   .code-hint{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.55;font-weight:600}
   .btn-row{display:flex;gap:8px;margin-top:14px}
   .btn-soft{
@@ -3298,9 +3298,12 @@
   function copyCode(){
     const code = $('#inviteCode').textContent.trim();
     const done = () => showToast('초대 코드 ' + code + ' 를 복사했어요');
+    /* 미니앱 화면(iPhone)은 클립보드 쓰기를 거부해요. 자동 복사가 안 되면
+       코드를 길게 눌러 복사하도록 안내한다. */
+    const manual = () => showToast('자동 복사가 안 돼요 · 코드를 길게 눌러 복사해 주세요', { duration: 2800 });
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(done).catch(done);
-    } else { done(); }
+      navigator.clipboard.writeText(code).then(done).catch(manual);
+    } else { manual(); }
   }
   function regenCode(){
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

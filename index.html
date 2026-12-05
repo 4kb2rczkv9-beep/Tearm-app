@@ -2169,9 +2169,10 @@
     const pane = $('#roomPane');
     if(!pane) return;
     const id = state.roomOpen;
-    if(!id){ pane.innerHTML = ''; return; }
+    /* 닫히는 동안에는 마지막 내용을 남겨 두어 패널이 부드럽게 접힌다 */
+    if(!id) return;
     const z = anyZone(id);
-    if(!z){ pane.innerHTML = ''; return; }
+    if(!z) return;
     const sp = spaceOf(id);
     const list = roomItems(id).slice().sort(byDue);
     const name = dispName(z);
@@ -2207,10 +2208,16 @@
   }
 
   /* 축소된 평면도 아래의 방 바로가기 — 손가락으로 누르기 쉬운 크기 */
+  let roomTabsTimer = null;
   function renderRoomTabs(){
     const box = $('#roomTabs');
     if(!box) return;
-    if(!state.roomOpen){ box.hidden = true; box.innerHTML = ''; return; }
+    clearTimeout(roomTabsTimer);
+    if(!state.roomOpen){
+      /* 접히는 0.38초 동안은 그대로 두고, 다 접힌 뒤에 숨긴다 */
+      roomTabsTimer = setTimeout(function(){ box.hidden = true; box.innerHTML = ''; }, 360);
+      return;
+    }
     box.hidden = false;
     box.innerHTML = modeZones().map(z => {
       const n = roomItems(z.id).length, c = roomSigs(z.id);

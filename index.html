@@ -395,9 +395,6 @@
   .pi-done.on{background:#3F8C64;color:#fff;box-shadow:0 0 0 1px rgba(50,110,80,.35), 0 3px 7px -4px rgba(40,90,64,.7)}
   .pitem.rtdone{background:#F4F9F5}
   .pitem.rtdone .pi-name{color:#5E7A66}
-  /* 축소 평면도의 구역 선택 알약은 세탁·청소 구역에서도 같은 규칙을 쓴다 */
-  .plancap.static{cursor:default}
-  .plancap.static:active{transform:none}
   .rp-empty{padding:16px 6px 12px;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.6}
   .rp-add{
     margin-top:8px;border:0;cursor:pointer;padding:6px 10px;border-radius:999px;
@@ -489,39 +486,6 @@
      세탁·청소는 목록이라 위에서 아래로 스크롤한다.
      ========================================================= */
   #homeGoods{flex:1;min-height:0;display:flex;flex-direction:column}
-
-  /* v13: 세탁·청소도 집·차와 같은 뼈대 — 신호등 + 이번 주 요약 띠 + 평면도 */
-  .rtweek{
-    flex:none;display:flex;align-items:center;gap:9px;margin-top:9px;
-    padding:8px 9px 8px 12px;border-radius:16px;background:#fff;
-    box-shadow:0 1px 2px rgba(90,62,30,.05), 0 16px 24px -26px rgba(90,62,30,.65), 0 0 0 1px var(--line);
-    animation:planIn .34s cubic-bezier(.22,.7,0,1) both;
-  }
-  .rtweek .rtw-l{flex:none;display:flex;flex-direction:column;gap:3px;white-space:nowrap}
-  .rtweek .rtw-k{font-size:9.5px;font-weight:800;color:#A9998A;letter-spacing:-.25px;line-height:1;white-space:nowrap}
-  .rtweek .rtw-n{display:flex;align-items:baseline;gap:2px;line-height:1;font-size:9.5px;font-weight:800;color:#6D6355;letter-spacing:-.2px;white-space:nowrap}
-  .rtweek .rtw-n b{font-size:19px;font-weight:800;letter-spacing:-1px;color:#2C6C4C;font-variant-numeric:tabular-nums}
-  .rtweek .rtw-n.zero b{color:#2C6C4C}
-  .rtweek .rtw-n.urgent b{color:#B4462F}
-  .rtweek .rtw-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-  .rtweek .rtw-bar{height:6px;border-radius:999px;background:#EDE7DA;overflow:hidden}
-  .rtweek .rtw-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8FBF9F,#3F8C64);transition:width .4s cubic-bezier(.22,.72,0,1)}
-  .rtweek .rtw-t{font-size:9px;font-weight:800;color:#948A7A;letter-spacing:-.25px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rtweek .rtw-t b{color:#3F6B54}
-  .rtweek .rtw-all{
-    flex:none;display:inline-flex;align-items:center;gap:2px;border:0;cursor:pointer;
-    background:#F2EDE1;color:#6E6250;border-radius:999px;padding:6px 8px;
-    font-family:inherit;font-size:9.5px;font-weight:800;letter-spacing:-.3px;line-height:1;white-space:nowrap;
-    transition:transform .12s ease, background .16s ease;
-  }
-  .rtweek .rtw-all b{color:#3B2E20;font-variant-numeric:tabular-nums}
-  .rtweek .rtw-all:active{background:#E9E2D3;transform:scale(.97)}
-  @media (max-width:360px){
-    .rtweek{gap:7px;padding:7px 8px 7px 10px}
-    .rtweek .rtw-n b{font-size:17px}
-    .rtweek .rtw-k{font-size:9px}
-    .rtweek .rtw-all{padding:5px 7px;font-size:9px}
-  }
 
   .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:7px 2px 11px}
   .listhead .page-title{margin:0}
@@ -1150,19 +1114,6 @@
             </button>
           </section>
 
-          <!-- 🧺 세탁·청소 : 이번 주 요약 띠 (v13) — 집·차와 같은 뼈대 -->
-          <section class="rtweek" id="homeRoutine" aria-label="이번 주 세탁·청소 요약" hidden>
-            <div class="rtw-l">
-              <span class="rtw-k">이번 주</span>
-              <span class="rtw-n" id="rtLeftWrap"><b id="rtLeft">0</b>개 남음</span>
-            </div>
-            <div class="rtw-r">
-              <div class="rtw-bar" role="img" aria-label="이번 주 진행률"><i id="rtBar" style="width:0%"></i></div>
-              <span class="rtw-t" id="rtWeekTxt">이번 주 0개 완료</span>
-            </div>
-            <button class="rtw-all" id="rtAll" type="button" aria-label="세탁·청소 전체 루틴 보기">전체 <b id="rtTotal">0</b> ›</button>
-          </section>
-
           <!-- 3D 실제 아파트 평면도 / 차량 도해 · 방을 누르면 좌우 분할(v12) -->
           <div class="split" id="splitBox">
             <section class="planstage" aria-label="우리 집 3D 평면도 · 공간별 생필품">
@@ -1355,7 +1306,7 @@
         <div class="card">
           <div class="row"><span class="row-label">개인정보처리방침</span><span class="row-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
           <div class="row"><span class="row-label">오픈소스 라이선스</span><span class="row-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
-          <div class="row"><span class="row-label">버전</span><span class="row-value">1.1.0 (3단 전환 · 세탁·청소 홈)</span></div>
+          <div class="row"><span class="row-label">버전</span><span class="row-value">1.2.0 (같은 집 평면도 · 생필품·세탁청소)</span></div>
         </div>
         <p class="settings-foot">평면도 타입과 방 이름은 이 기기에 저장돼 새로 고쳐도 그대로 남습니다.<br>생필품·이력은 프로토타입 메모리에만 있어 새로 고치면 처음으로 돌아갑니다.</p>
       </main>
@@ -1652,44 +1603,22 @@
   ];
 
   /* =========================================================
-     🧺 세탁·청소 4구역 (v13) — 집 타입과 무관하게 고정
-     루틴 항목의 공간(space)을 네 구역 중 한 곳으로 보낸다.
-     이미지 위 좌표는 assets/routine_floorplan.png 기준 %.
+     🧺 세탁·청소 (v14) — 생필품과 **같은 우리 집 평면도**를 쓴다
+     v13까지는 따로 그린 세탁·청소용 평면도 위에 고정 4구역(laundry·
+     bath·kitchen·rest)을 올렸지만, v14부터는 집 타입(34평·투룸·
+     원룸)의 방(bath·kitchen·room2·living)에 루틴을 그대로 얹는다.
+     두 탭의 평면도 그림·방 좌표·방 이름이 모두 같아진다.
      ========================================================= */
-  const ROUTINE_AR = 1024/1536;
-  const ROUTINE_IMG = 'assets/routine_floorplan.png';
-  const ROUTINE_ZONES = [
-    { id:'rt_laundry', area:'routine', key:'laundry', name:'세탁·다용도', emoji:'🧺',
-      accent:'#4F86A8', soft:'#EAF1F7', deep:'#2E5F7C',
-      ui:{ hot:[2,8,46,39], bub:[26,40.5] } },
-    { id:'rt_bath',    area:'routine', key:'bath',    name:'욕실', emoji:'🚿',
-      accent:'#3E8C84', soft:'#E7F2F0', deep:'#256660',
-      ui:{ hot:[44,5,50,35], bub:[65,31] } },
-    { id:'rt_kitchen', area:'routine', key:'kitchen', name:'주방', emoji:'🍳',
-      accent:'#C87A45', soft:'#FBEEDF', deep:'#9C5726',
-      ui:{ hot:[11,42,40,48], bub:[28,83] } },
-    { id:'rt_rest',    area:'routine', key:'rest',    name:'거실·침실', emoji:'🛋️',
-      accent:'#6D8F66', soft:'#ECF2E9', deep:'#4C6B47',
-      ui:{ hot:[45,37,53,56], bub:[63,76] } }
-  ];
-  const RT_ZONE_BY_ID = {};
-  ROUTINE_ZONES.forEach(z => { RT_ZONE_BY_ID[z.id] = z; });
-  const rtZoneById = id => RT_ZONE_BY_ID[id] || null;
-  /* 아이템이 어느 세탁·청소 구역에 속하는지 (items의 rtZone 이 있으면 그쪽을 따른다) */
+  /* v13에 저장된 옛 세탁·청소 구역 id를 집 평면도의 방 id로 옮긴다 */
+  const LEGACY_SPACE = {
+    laundry:'living', rt_laundry:'living',
+    rt_bath:'bath',   rt_kitchen:'kitchen', rt_rest:'living'
+  };
+  const normalizeSpaceId = id => LEGACY_SPACE[id] || id;
+  /* 아이템이 지금 집 평면도의 어느 방에 속하는지 (옛 rtZone·laundry 값도 방으로 옮긴다) */
   function rtZoneOf(it){
-    if(it && it.rtZone && RT_ZONE_BY_ID[it.rtZone]) return it.rtZone;
-    const sp = it && it.space;
-    if(sp === 'bath') return 'rt_bath';
-    if(sp === 'kitchen') return 'rt_kitchen';
-    if(sp === 'room2') return 'rt_rest';
-    return 'rt_laundry';
-  }
-  /* 세탁·청소 구역 → 집 평면도의 기준 공간 (추가 시트에서 그 방을 미리 골라 둔다) */
-  function baseSpaceOfRt(id){
-    if(id === 'rt_bath') return 'bath';
-    if(id === 'rt_kitchen') return 'kitchen';
-    if(id === 'rt_rest') return zoneById('room2') ? 'room2' : 'living';
-    return 'living';
+    const legacy = (it && it.rtZone) ? normalizeSpaceId(it.rtZone) : null;
+    return zoneIdOf(legacy || (it && it.space));
   }
 
   /* 이 기기에 남기는 설정 (집 타입 · 방 이름 · 차량)
@@ -1707,10 +1636,10 @@
   const zoneList= () => house().zones;
   const zoneById= id => zoneList().find(z => z.id === id) || null;
   const carZoneById = id => CAR_ZONES.find(z => z.id === id) || null;
-  const anyZone = id => carZoneById(id) || rtZoneById(id) || zoneById(id);
+  const anyZone = id => carZoneById(id) || zoneById(normalizeSpaceId(id));
   const isCarSpace = id => !!carZoneById(id);
-  /* 지금 모드의 구역 목록 (집: 고른 집 타입의 방 / 세탁·청소: 4구역 / 차: 3구역) */
-  const zonesOf = mode => mode === 'car' ? CAR_ZONES : mode === 'routine' ? ROUTINE_ZONES : zoneList();
+  /* 지금 모드의 구역 목록 (집: 고른 집 타입의 방 / 세탁·청소: 같은 집의 방 / 차: 3구역) */
+  const zonesOf = mode => mode === 'car' ? CAR_ZONES : zoneList();
   const modeZones = () => zonesOf(state.mode);
   const areaOf = spaceId => isCarSpace(spaceId) ? 'car' : 'home';
 
@@ -1721,14 +1650,16 @@
     return (m && m[z.id]) || z.name;
   }
   const zoneView= z => Object.assign({}, z, { name: dispName(z) });
-  /* 아이템의 기준 공간을 지금 집 타입의 구역으로 옮긴다 (원룸엔 room2가 없어 거실로) */
-  const zoneIdOf = spaceId => isCarSpace(spaceId) ? spaceId : (zoneById(spaceId) ? spaceId : 'living');
+  /* 아이템의 기준 공간을 지금 집 타입의 구역으로 옮긴다 (원룸엔 room2가 없어 거실로,
+     옛 세탁·청소 구역 id(laundry·rt_*)도 같은 규칙으로 방에 붙는다) */
+  const zoneIdOf = spaceId => {
+    const id = normalizeSpaceId(spaceId);
+    return isCarSpace(id) ? id : (zoneById(id) ? id : 'living');
+  };
   /* 아이템 한 건의 공간 정보(이름·색·일러스트) */
   function spaceOf(spaceId){
     const cz = carZoneById(spaceId);
     if(cz) return zoneView(cz);
-    const rz = rtZoneById(spaceId);
-    if(rz) return rz;
     return zoneView(zoneById(zoneIdOf(spaceId)));
   }
 
@@ -1777,6 +1708,8 @@
             const v = m[k];
             if(typeof v === 'string' && v.trim()) store.names[h][k] = v.trim().slice(0,8);
           });
+          /* v13의 옛 세탁·청소 구역 이름(laundry·rt_*)은 같은 뜻의 방 이름으로 옮긴다 */
+          migrateLegacyNames(store.names[h]);
         });
       }
       const c = o && o.car;
@@ -1794,6 +1727,16 @@
   }
   function saveStore(){
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+  }
+  /* v13까지 저장된 옛 세탁·청소 구역 이름(laundry·rt_laundry·rt_bath·rt_kitchen·rt_rest)을
+     같은 뜻의 집 방(living·bath·kitchen) 이름으로 옮긴다. 이미 그 방 이름이 있으면 그쪽을 둔다. */
+  function migrateLegacyNames(map){
+    Object.keys(map).forEach(k => {
+      const to = LEGACY_SPACE[k];
+      if(!to) return;
+      if(!map[to]) map[to] = map[k];
+      delete map[k];
+    });
   }
 
   const SIG = {
@@ -1843,9 +1786,9 @@
     { name:'싱크대 배수구 청소', space:'kitchen', n:2, unit:'week',  dueIn:1,   by:'혜원', assignee:'혜원', memo:'거름망 빼고 끓는 물 + 베이킹소다', routine:'clean' },
     { name:'매트리스 케어',     space:'room2',   n:3, unit:'month', dueIn:25,  by:'혜원', assignee:'함께', memo:'진공·스팀 청소 후 앞뒤 뒤집기', routine:'clean' },
     { name:'세탁기 배수필터',   space:'living',  n:1, unit:'month', dueIn:-5,  by:'영민', assignee:'영민', memo:'물 받을 대야 준비 · 건조기 먼지망도 같이', routine:'clean' },
-    { name:'에어컨 필터',       space:'living',  n:1, unit:'month', dueIn:8,   by:'영민', assignee:'영민', memo:'여름철엔 2주에 한 번', routine:'clean', rtZone:'rt_rest' },
-    { name:'러그·매트 청소',    space:'living',  n:3, unit:'month', dueIn:12,  by:'혜원', assignee:'함께', memo:'세탁 가능한 러그는 세탁망에 넣고', routine:'clean', rtZone:'rt_rest' },
-    { name:'커튼 세탁',         space:'living',  n:6, unit:'month', dueIn:38,  by:'혜원', assignee:'함께', memo:'봉 커튼은 드라이 · 계절 바뀔 때', routine:'wash', rtZone:'rt_rest' },
+    { name:'에어컨 필터',       space:'living',  n:1, unit:'month', dueIn:8,   by:'영민', assignee:'영민', memo:'여름철엔 2주에 한 번', routine:'clean' },
+    { name:'러그·매트 청소',    space:'living',  n:3, unit:'month', dueIn:12,  by:'혜원', assignee:'함께', memo:'세탁 가능한 러그는 세탁망에 넣고', routine:'clean' },
+    { name:'커튼 세탁',         space:'living',  n:6, unit:'month', dueIn:38,  by:'혜원', assignee:'함께', memo:'봉 커튼은 드라이 · 계절 바뀔 때', routine:'wash' },
 
     /* 🚗 내 차 (차량 관리가 꺼져 있으면 화면에서만 숨진다) */
     { name:'캐빈 에어컨 필터', space:'car_cabin',  n:6,  unit:'month', dueIn:4,   by:'영민', assignee:'영민', memo:'냄새·바람이 약해지면 앞당기기', km:10000 },
@@ -2034,12 +1977,11 @@
     return { level:'ok', label:'D-' + d };
   }
   function roomItems(zoneId){
-    const isCar = !!carZoneById(zoneId);
-    if(isCar) return items.filter(i => zoneIdOf(i.space) === zoneId);
-    if(rtZoneById(zoneId)){
-      return items.filter(i => !!i.routine && areaOf(i.space) === 'home' && rtZoneOf(i) === zoneId);
-    }
-    return items.filter(i => zoneIdOf(i.space) === zoneId && !i.routine && areaOf(i.space) === 'home');
+    if(carZoneById(zoneId)) return items.filter(i => zoneIdOf(i.space) === zoneId);
+    /* v14: 세탁·청소도 집 평면도의 같은 방을 쓴다 — 방·뱃지는 그대로, 목록만 모드에 따라 달라진다 */
+    const wantRoutine = state.mode === 'routine';
+    return items.filter(i => areaOf(i.space) === 'home' && zoneIdOf(i.space) === zoneId &&
+      (wantRoutine ? !!i.routine : !i.routine));
   }
   /* 방 뱃지용 신호등 개수 (상단 요약과 같은 기준: 지남·오늘=빨강, ~7일=노랑, 나머지=초록) */
   function roomSigs(zoneId){
@@ -2147,11 +2089,9 @@
     if(state.mode === 'car'){
       return { car:true, rt:false, img:CAR_IMG, ar:CAR_AR, zones:CAR_ZONES, house:null };
     }
-    if(state.mode === 'routine'){
-      return { car:false, rt:true, img:ROUTINE_IMG, ar:ROUTINE_AR, zones:ROUTINE_ZONES, house:null };
-    }
+    /* v14: 🏠 생필품과 🧺 세탁·청소는 같은 집 평면도(같은 그림·좌표)를 쓴다 */
     const h = house();
-    return { car:false, rt:false, img:h.img, ar:h.ar, zones:h.zones, house:h };
+    return { car:false, rt:state.mode === 'routine', img:h.img, ar:h.ar, zones:h.zones, house:h };
   }
   /* 모드별 명사 — 뱃지·힌트·패널 문구가 같은 어투를 쓴다 */
   const modeNoun = mode => mode === 'car' ? '소모품' : mode === 'routine' ? '루틴' : '생필품';
@@ -2163,11 +2103,10 @@
     const car = info.car, rt = info.rt;
     const zones = info.zones;
     box.classList.toggle('car', car);
-    box.classList.toggle('routine', rt);
     /* 좌우 분할(v12)에서 카드가 칸 폭에 맞춰 스스로 줄어들도록 비율을 넘겨 둔다 */
     box.style.setProperty('--ar', String(Math.round(info.ar * 1000) / 1000));
     const alt = car ? (store.car.name + ' 3D 도해 · 구역별 소모품')
-                    : rt ? '세탁·청소 3D 평면도 · 구역별 빨래·청소'
+                    : rt ? ('우리 집 3D 평면도 · ' + info.house.label + ' · 방별 빨래·청소')
                     : ('우리 집 3D 평면도 · ' + info.house.label);
     box.innerHTML =
       '<img class="plan" src="' + info.img + '" alt="' + esc(alt) + '" decoding="async">' +
@@ -2175,10 +2114,7 @@
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5"/></svg>' +
       '</button>' +
       (car ? '' :
-      rt ?
-      '<span class="plancap static" aria-hidden="true">' +
-        '<span class="pc-ic">🧺</span><span>세탁·청소 4구역</span>' +
-      '</span>' :
+      /* 생필품·세탁·청소 양쪽에 같은 집 타입 칩이 보이고, 바꾸면 두 탭이 함께 바뀐다 */
       '<button class="plancap" id="homeHouseCap" type="button" aria-label="우리 집 평면도 타입 바꾸기 · 지금 ' + info.house.label + '">' +
         '<span class="pc-ic" aria-hidden="true">🏠</span><span id="capName">' + esc(info.house.short) + '</span>' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10l4 4 4-4"/></svg>' +
@@ -2196,18 +2132,16 @@
       }).join('');
     const stage = $('.planstage');
     if(stage) stage.setAttribute('aria-label', car ? (store.car.name + ' 3D 도해 · 구역별 소모품')
-      : rt ? '세탁·청소 3D 평면도 · 구역별 빨래·청소'
+      : rt ? '우리 집 3D 평면도 · 방별 빨래·청소'
       : '우리 집 3D 평면도 · 공간별 생필품');
     const hint = $('#planHint');
     if(hint) hint.textContent = planHintText();
   }
 
   function planHintText(){
-    if(state.roomOpen) return state.mode === 'car' ? '다른 구역을 눌러 바로 바꿔요'
-      : state.mode === 'routine' ? '다른 구역을 눌러 바로 바꿔요'
-      : '다른 방을 눌러 바로 바꿔요';
+    if(state.roomOpen) return state.mode === 'car' ? '다른 구역을 눌러 바로 바꿔요' : '다른 방을 눌러 바로 바꿔요';
     if(state.mode === 'car') return '구역을 누르면 그 부위의 소모품이 열려요';
-    if(state.mode === 'routine') return '구역을 누르면 그 구역의 빨래·청소가 열려요';
+    if(state.mode === 'routine') return '방을 누르면 그 방의 빨래·청소가 열려요';
     return '방을 누르면 그 공간의 생필품이 열려요';
   }
 
@@ -2282,7 +2216,7 @@
     const name = dispName(z);
     const mode = state.mode;
     const emptyAsk = mode === 'car' ? '이 구역에 넣을 소모품을 골라 볼까요?'
-      : mode === 'routine' ? '이 구역에 넣을 빨래·청소 루틴을 골라 볼까요?'
+      : mode === 'routine' ? '이 방에 넣을 빨래·청소 루틴을 골라 볼까요?'
       : '여기에 넣을 생필품을 골라 볼까요?';
     const moreTxt = mode === 'routine' ? name + ' 루틴 전체 보기 ›'
       : mode === 'car' ? name + ' 전체 목록으로 보기 ›'
@@ -2291,7 +2225,7 @@
       ? list.map(paneRow).join('')
       : '<div class="rp-empty">' + sp.emoji + ' 아직 없어요<br>' + emptyAsk +
           '<br><button class="rp-add" id="rpAdd" type="button">＋ 여기에 추가</button></div>';
-    pane.setAttribute('aria-label', '선택한 ' + (mode === 'routine' ? '구역의 빨래·청소 목록' : mode === 'car' ? '구역의 소모품 목록' : '공간의 생필품 목록'));
+    pane.setAttribute('aria-label', '선택한 ' + (mode === 'routine' ? '방의 빨래·청소 목록' : mode === 'car' ? '구역의 소모품 목록' : '공간의 생필품 목록'));
     pane.innerHTML =
       '<div class="rp-card" style="--acc:' + sp.accent + ';--deep:' + sp.deep + ';--soft:' + sp.soft + '">' +
         '<header class="rp-head">' +
@@ -2403,12 +2337,14 @@
     if(mode === 'car' && !store.car.enabled) return;
     mode = (mode === 'routine' || mode === 'car') ? mode : 'home';
     if(state.mode === mode) return;
+    /* v14: 생필품 ↔ 세탁·청소는 방이 같으니, 방을 열어 둔 채로 목록만 바꿔 끼운다 */
+    const keepRoom = (mode !== 'car' && state.roomOpen && zoneById(state.roomOpen)) ? state.roomOpen : null;
     state.mode = mode;
     state.scope = 'all';
-    state.roomOpen = null;
+    state.roomOpen = keepRoom;
     if(state.tab === 'list') state.listMode = mode;
     buildPlan();
-    setRoomPane(null);
+    setRoomPane(keepRoom);
     applyView();
     renderAll();
     fitPlan();
@@ -2487,7 +2423,7 @@
   function itemHTML(it){
     const sig = signalOf(it), s = SIG[sig.level];
     const rt = !!it.routine;
-    /* 루틴은 집 방 대신 세탁·청소 4구역 이름으로 보여 준다 */
+    /* 루틴도 집 평면도의 방 이름을 그대로 쓴다 (v14) */
     const sp = spaceOf(rt ? rtZoneOf(it) : it.space);
     return '<article class="item' + (state.flashId === it.id ? ' flash' : '') + '" data-id="' + it.id + '" ' +
       'tabindex="0" role="button" aria-label="' + esc(it.name) + ' 상세 보기">' +
@@ -2545,17 +2481,13 @@
   }
 
   /* =========================================================
-     구역 범위 도우미 (집 방 · 세탁·청소 4구역 · 차 3구역 공통)
+     구역 범위 도우미 (집 방 · 세탁·청소도 같은 방 · 차 3구역 공통)
      ========================================================= */
   function scopeMeta(id){
-    const rz = rtZoneById(id);
-    if(rz) return { id:rz.id, emoji:rz.emoji, name:rz.name, accent:rz.accent, soft:rz.soft, deep:rz.deep, art:null, area:'routine' };
-    return spaceOf(id);
+    return spaceOf(normalizeSpaceId(id));
   }
   function scopeMatch(it, id){
-    const rz = rtZoneById(id);
-    if(rz) return !!it.routine && areaOf(it.space) === 'home' && rtZoneOf(it) === id;
-    return zoneIdOf(it.space) === id;
+    return zoneIdOf(it.space) === normalizeSpaceId(id);
   }
 
   function renderList(){
@@ -2626,11 +2558,14 @@
   }
 
   /* =========================================================
-     렌더: 🧺 세탁·청소 이번 주 요약 띠 (v13)
-     긴 주기별 보드는 목록 탭의 🧺 세탁·청소 필터로 옮기고,
-     홈에서는 집·차와 같은 신호등 + 평면도 + 한 줄 요약을 쓴다.
+     렌더: 🧺 세탁·청소 이번 주 요약 (v14)
+     평면도 위에 별도 띠를 두지 않고, 두 탭이 같은 화면 뼈대를 쓰도록
+     신호등 카드의 아래 줄을 이번 주 진행으로 바꿔 보여 준다.
      ========================================================= */
   function renderRoutine(){
+    if(state.mode !== 'routine') return;
+    const el = $('#trafficFootTxt');
+    if(!el) return;
     const all = routineItems();
     const ws = startOfWeek(TODAY), we = addDays(ws, 7);
 
@@ -2639,34 +2574,11 @@
     const soon  = all.filter(it => { const d = daysLeft(it); return d > 0 && d <= 7; }).length;
     const left  = over + today + soon;
 
-    const leftEl = $('#rtLeft');
-    if(leftEl){
-      leftEl.textContent = left;
-      const wrap = $('#rtLeftWrap');
-      if(wrap) wrap.classList.toggle('urgent', over + today > 0);
-    }
-
     let done = 0;
     all.forEach(it => it.history.forEach(h => { if(h.at >= ws && h.at < we) done++; }));
-    const target = Math.max(done, all.filter(it => daysLeft(it) <= 7).length);
-    const pct = target ? Math.min(100, Math.round(done / target * 100)) : 0;
-    const bar = $('#rtBar');
-    if(bar){
-      bar.style.width = pct + '%';
-      const track = bar.parentElement;
-      if(track) track.setAttribute('aria-label', '이번 주 ' + target + '개 중 ' + Math.min(done, target) + '개 완료');
-    }
-    const weekTxt = $('#rtWeekTxt');
-    if(weekTxt){
-      const bits = [];
-      if(over) bits.push('지난 <b>' + over + '</b>');
-      if(today) bits.push('오늘 <b>' + today + '</b>');
-      weekTxt.innerHTML = target
-        ? '<b>' + done + '</b>/' + target + ' 완료' + (bits.length ? ' · ' + bits.join(' · ') : '')
-        : '이번 주 몫 완료';
-    }
-    const tot = $('#rtTotal');
-    if(tot) tot.textContent = all.length;
+    const target = Math.max(done, left);
+    el.innerHTML = '이번 주 <b>' + left + '개</b> 남음 · <b>' + Math.min(done, target) + '</b>/' + target +
+      ' 완료 · 루틴 <b>' + all.length + '개</b> 보기';
   }
 
   /* (v11) 세탁·청소 탭 점은 없어짐 — 세 모드 칩의 빨간 배지가 대신한다 */
@@ -2870,7 +2782,7 @@
       : (zoneById(state.addSpace) ? state.addSpace : zoneList()[0].id);
     /* 분할 패널의 빈 구역에서 왔으면 그 구역을 등록할 곳으로 미리 골라 둔다 */
     if(pref.space){
-      const want = rtZoneById(pref.space) ? baseSpaceOfRt(pref.space) : pref.space;
+      const want = normalizeSpaceId(pref.space);
       if(zonesOf(state.addArea).some(z => z.id === want)) state.addSpace = want;
     }
     const title = ctx === 'car' ? '차 소모품 추가' : ctx === 'routine' ? '세탁·청소 루틴 추가' : '생필품 추가';
@@ -3419,9 +3331,7 @@
     $('#view-list').hidden = tab !== 'list';
     $('#view-family').hidden = tab !== 'family';
     $('#view-settings').hidden = tab !== 'settings';
-    /* v13: 세 모드가 같은 홈 뼈대를 쓰고, 세탁·청소에만 이번 주 요약 띠가 붙는다 */
-    const strip = $('#homeRoutine');
-    if(strip) strip.hidden = state.mode !== 'routine';
+    /* v13: 세 모드가 같은 홈 뼈대를 쓴다 (v14: 세탁·청소도 평면도 위 띠 없이 같은 뼈대) */
     $('#openAdd').style.display = (tab === 'home' || tab === 'list') ? '' : 'none';
   }
 
@@ -3555,7 +3465,7 @@
     }
     if(t.closest('#rpAdd')){ openAdd({ context: state.mode, space: state.roomOpen }); return; }
 
-    /* 세탁·청소 요약 띠의 ‘전체’ → 목록 탭의 세탁·청소 범위 */
+    /* 세탁·청소 요약 띠의 ‘전체’ (v13 제거 · 신호등 카드 아래 줄이 대신한다) */
     if(t.closest('#rtAll')){ goList('all', 'routine'); return; }
 
     // 평면도 아래 방 바로가기 → 그 방으로 전환
@@ -3864,9 +3774,12 @@
     get defaults(){ return DEFAULTS.map(d => ({ name:d.name, space:d.space, cat:d.cat, tag:d.tag || '', routine:d.routine || '', cycle:d.n + d.unit })); },
     get routine(){ return routineItems().map(it => ({ id:it.id, name:it.name, kind:it.routine, bucket:bucketOf(it).label, d:daysLeft(it), space:it.space, assignee:it.assignee, doneWeek: it.lastReplaced >= startOfWeek(TODAY) })); },
     get rtFilter(){ return state.rtFilter; },
-    get rtZones(){ return ROUTINE_ZONES.map(z => ({ id:z.id, name:z.name, count: roomItems(z.id).length, items: roomItems(z.id).map(i => i.name) })); },
+    get rtZones(){ return zoneList().map(z => ({ id:z.id, name:dispName(z), count: routineItems().filter(i => rtZoneOf(i) === z.id).length, items: routineItems().filter(i => rtZoneOf(i) === z.id).map(i => i.name) })); },
+    get plan(){ const i = planInfo(); return { img:i.img, ar:i.ar, car:!!i.car, rt:!!i.rt, house:i.house ? i.house.id : null, zones:i.zones.map(z => z.id) }; },
+    get roomOpen(){ return state.roomOpen; },
+    badgeRect: id => { const el = document.querySelector('[data-room-badge="' + id + '"]'); if(!el) return null; const b = el.getBoundingClientRect(); return { x:+b.x.toFixed(1), y:+b.y.toFixed(1), w:+b.width.toFixed(1), h:+b.height.toFixed(1) }; },
     rtZoneOf: it => rtZoneOf(it),
-    baseSpaceOfRt: id => baseSpaceOfRt(id),
+    baseSpaceOfRt: id => normalizeSpaceId(id),
     itemsIn: mode => itemsIn(mode).map(it => it.name),
     itemsInMode: mode => itemsIn(mode).map(it => it.name),
     zoneOf: spaceOf,

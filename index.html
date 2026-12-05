@@ -257,6 +257,171 @@
     .rb-dots span::before{width:5px;height:5px}
   }
 
+  /* =========================================================
+     v12: 방을 누르면 평면도는 왼쪽으로, 그 방 목록은 오른쪽으로
+     .split 은 [평면도 | 방 목록] 두 칸을 담는 가로 flex 이고,
+     열기 전에는 평면도가 100%를 차지한다(지금까지 화면 그대로).
+     ========================================================= */
+  .split{
+    flex:1;min-height:0;min-width:0;display:flex;align-items:stretch;
+    margin:0;padding:0;gap:0;
+    transition:margin .38s cubic-bezier(.22,.72,0,1), padding .38s cubic-bezier(.22,.72,0,1), gap .38s cubic-bezier(.22,.72,0,1);
+  }
+  .split>.planstage{
+    flex:0 0 100%;min-width:0;margin:10px -15px 0;
+    transition:flex-basis .38s cubic-bezier(.22,.72,0,1), margin .38s cubic-bezier(.22,.72,0,1);
+  }
+  .split.on{margin:0 -15px;padding:0 12px;gap:9px}
+  .split.on>.planstage{flex-basis:38%;margin:0}
+  .split.on .planfit{flex:none;align-items:flex-start}
+  .split.on .planbox{
+    width:100% !important;height:auto !important;
+    aspect-ratio:var(--ar, .667);max-height:100%;
+    border-radius:19px;
+  }
+  .split.on .planhint{font-size:9px;margin-top:7px;color:#B7AE9D;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .split.on .plancap{display:none}
+
+  /* 축소된 평면도 위에서는 방 이름만 남긴 작은 알약으로 (개수·신호등은 숨김) */
+  .split.on .rb{padding:2px 5px;border-radius:7px;gap:0;max-width:48%;transition:transform .12s ease, background .2s ease}
+  .split.on .rb-top{gap:3px;width:100%;min-width:0}
+  .split.on .rb-top b{display:none}
+  .split.on .rb-dots{display:none !important}
+  .split.on .rb-top i{width:5px;height:5px;background:var(--sigc, var(--acc))}
+  .split.on .rb-name{
+    display:block;flex:1;min-width:0;font-size:8.5px;letter-spacing:-.45px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .split.on .rb.sel{
+    background:var(--deep);
+    box-shadow:0 6px 14px -7px rgba(40,28,14,.85), 0 0 0 1.5px rgba(255,255,255,.92);
+  }
+  .split.on .rb.sel .rb-name{color:#fff}
+  .split.on .rb.sel .rb-top i{background:#fff}
+
+  /* 평면도 전체로 돌아가기 (축소 상태에서만 보임) */
+  .planx{
+    position:absolute;z-index:7;top:7px;right:7px;display:none;
+    width:23px;height:23px;border:0;border-radius:50%;cursor:pointer;
+    align-items:center;justify-content:center;color:#3B2E20;
+    background:rgba(255,255,255,.94);
+    box-shadow:0 4px 12px -6px rgba(50,32,14,.7), 0 0 0 1px rgba(120,95,60,.14);
+  }
+  .planx svg{width:11px;height:11px;stroke-width:2.6}
+  .split.on .planx{display:flex}
+  .planx:active{transform:scale(.92)}
+
+  /* 축소된 평면도 아래 — 손가락으로 누르기 쉬운 방 바로가기 */
+  .roomtabs{flex:none;display:flex;flex-direction:column;gap:5px;margin-top:9px;min-width:0}
+  .rtab{
+    display:flex;align-items:center;gap:5px;min-width:0;height:29px;padding:0 7px;
+    border:0;border-radius:9px;cursor:pointer;background:rgba(255,255,255,.78);
+    box-shadow:0 0 0 1px var(--line), 0 2px 6px -5px rgba(60,40,20,.5);
+    font-family:inherit;font-size:10px;font-weight:800;color:#4A4237;letter-spacing:-.35px;
+    transition:transform .12s ease, background .18s ease, color .18s ease;
+  }
+  .rtab i{flex:none;width:6px;height:6px;border-radius:50%}
+  .rtab span{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rtab b{flex:none;font-size:8.5px;font-weight:800;color:#948A7A;font-variant-numeric:tabular-nums;letter-spacing:0}
+  .rtab.sel{background:#241F19;color:#fff;box-shadow:0 6px 14px -8px rgba(36,31,25,.95)}
+  .rtab.sel b{color:#D9D0C1}
+  .rtab:active{transform:scale(.98)}
+
+  /* 오른쪽 방 목록 패널 */
+  .roompane{
+    flex:0 0 0%;min-width:0;overflow:hidden;opacity:0;pointer-events:none;visibility:hidden;
+    display:flex;flex-direction:column;
+    transition:flex-basis .38s cubic-bezier(.22,.72,0,1), opacity .22s ease, visibility 0s linear .38s;
+  }
+  .split.on .roompane{
+    flex:0 0 calc(62% - 9px);opacity:1;pointer-events:auto;visibility:visible;
+    transition:flex-basis .38s cubic-bezier(.22,.72,0,1), opacity .3s ease .06s, visibility 0s;
+  }
+  .rp-card{
+    height:auto;max-height:100%;width:100%;min-width:0;display:flex;flex-direction:column;
+    background:var(--card);border-radius:19px;overflow:hidden;
+    box-shadow:0 2px 3px rgba(90,62,30,.05), 0 24px 40px -32px rgba(80,55,25,.72), 0 0 0 1px rgba(120,95,60,.09);
+  }
+  .rp-head{
+    flex:none;display:flex;align-items:center;gap:5px;padding:9px 7px 9px 9px;
+    border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FDFBF6 0%,#FBF8F1 100%);
+  }
+  .rp-emoji{flex:none;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;font-size:11px;line-height:1}
+  .rp-ttl{flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;line-height:1.1}
+  .rp-ttl b{
+    min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .rp-ttl span{flex:none;font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:-.3px}
+  .rp-all{
+    flex:none;border:0;cursor:pointer;padding:4px 6px;border-radius:999px;
+    background:#F1ECE1;color:#6E6250;font-size:9px;font-weight:800;letter-spacing:-.3px;line-height:1;
+  }
+  .rp-all:active{background:#EAE3D5}
+  .rp-x{
+    flex:none;width:22px;height:22px;border:0;border-radius:50%;cursor:pointer;
+    background:#F1ECE1;color:#6E6250;display:grid;place-items:center;padding:0;
+  }
+  .rp-x svg{width:10px;height:10px}
+  .rp-x:active{background:#EAE3D5}
+  .rp-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px;display:flex;flex-direction:column;gap:5px}
+  .rp-body::-webkit-scrollbar{width:0}
+  .pitem{
+    position:relative;display:flex;align-items:center;gap:6px;min-width:0;
+    padding:7px 6px 7px 6px;border-radius:11px;background:#FBF8F1;
+    box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;
+  }
+  .pitem:active{background:#F4EEE2}
+  .pi-rail{flex:none;width:3px;height:24px;border-radius:3px}
+  .pi-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .pi-top{display:flex;align-items:center;gap:3px;min-width:0}
+  .pi-name{
+    flex:1;min-width:0;font-size:11.5px;font-weight:800;letter-spacing:-.4px;line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pi-dday{flex:none;font-size:8.5px;font-weight:800;letter-spacing:-.2px;padding:2px 4px;border-radius:999px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pi-sub{
+    font-size:8.5px;font-weight:700;color:var(--ink3);letter-spacing:-.2px;line-height:1;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pi-sub b{color:var(--ink2);font-weight:800}
+  .pi-done{
+    flex:none;width:25px;height:25px;border:0;border-radius:50%;padding:0;cursor:pointer;
+    display:grid;place-items:center;background:#fff;color:#2C6C4C;
+    box-shadow:0 0 0 1px rgba(70,54,32,.13), 0 2px 5px -3px rgba(60,40,20,.5);
+  }
+  .pi-done svg{width:12px;height:12px;stroke-width:3}
+  .pi-done:active{background:#E9F4ED;transform:scale(.94)}
+  .rp-empty{padding:16px 6px 12px;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.6}
+  .rp-add{
+    margin-top:8px;border:0;cursor:pointer;padding:6px 10px;border-radius:999px;
+    background:#241F19;color:#fff;font-size:10px;font-weight:800;letter-spacing:-.3px;
+  }
+  .rp-foot{flex:none;border-top:1px solid var(--line);padding:6px 6px 7px}
+  .rp-more{
+    display:block;width:100%;border:0;background:none;cursor:pointer;padding:2px;
+    font-size:9.5px;font-weight:800;color:var(--ink3);letter-spacing:-.3px;white-space:nowrap;
+  }
+  .rp-more:active{color:var(--ink2)}
+  @media (max-width:360px){
+    .split.on{padding:0 9px;gap:7px}
+    .split.on .roompane{flex-basis:calc(62% - 7px)}
+    .split.on .rb-name{font-size:8px;letter-spacing:-.5px}
+    .split.on .rb{padding:2px 4px;border-radius:6px}
+    .rp-head{padding:8px 6px 8px 7px;gap:4px}
+    .rp-emoji{width:19px;height:19px;font-size:10px;border-radius:6px}
+    .rp-ttl b{font-size:11.5px}
+    .rp-ttl span{font-size:9px}
+    .rp-all{display:none}
+    .rp-body{padding:6px;gap:4px}
+    .pitem{padding:6px 5px;gap:5px}
+    .pi-name{font-size:11px}
+    .pi-dday{font-size:8px;padding:2px 3px}
+    .pi-sub{font-size:8px}
+    .pi-done{width:23px;height:23px}
+    .split.on .planhint{font-size:8.5px}
+  }
+
   /* 집 타입 캡션 칩 (평면도 위 우측 상단) */
   .plancap{
     position:absolute;z-index:7;top:9px;right:9px;display:inline-flex;align-items:center;gap:4px;
@@ -947,13 +1112,17 @@
             </button>
           </section>
 
-          <!-- 3D 실제 아파트 평면도 / 차량 도해 -->
-          <section class="planstage" aria-label="우리 집 3D 평면도 · 공간별 생필품">
-            <div class="planfit" id="planFit">
-              <div class="planbox" id="planBox"></div>
-            </div>
-            <p class="planhint">방을 누르면 그 공간의 생필품이 열려요</p>
-          </section>
+          <!-- 3D 실제 아파트 평면도 / 차량 도해 · 방을 누르면 좌우 분할(v12) -->
+          <div class="split" id="splitBox">
+            <section class="planstage" aria-label="우리 집 3D 평면도 · 공간별 생필품">
+              <div class="planfit" id="planFit">
+                <div class="planbox" id="planBox"></div>
+              </div>
+              <p class="planhint" id="planHint">방을 누르면 그 공간의 생필품이 열려요</p>
+              <div class="roomtabs" id="roomTabs" role="group" aria-label="방 바꾸기" hidden></div>
+            </section>
+            <aside class="roompane" id="roomPane" aria-hidden="true" aria-label="선택한 공간의 생필품 목록"></aside>
+          </div>
         </div>
 
         <!-- 🧺 세탁·청소 : 이번 주 요약 + 주기별 원탭 체크 보드 -->
@@ -1773,6 +1942,7 @@
     recoCat: 'all',
     addRoutine: '',        // '' | wash | clean (직접 입력할 때)
     rtFilter: 'all'        // all | due | week | wash | clean (세탁·청소 홈)
+    ,roomOpen: null        // null | 구역 id — 홈에서 방을 고르면 좌우 분할(v12)
   };
 
   /* =========================================================
@@ -1907,13 +2077,19 @@
     if(!box) return;
     const car = state.mode === 'car';
     const h = house();
+    const ar = car ? CAR_AR : h.ar;
     const zones = modeZones();
     box.classList.toggle('car', car);
+    /* 좌우 분할(v12)에서 카드가 칸 폭에 맞춰 스스로 줄어들도록 비율을 넘겨 둔다 */
+    box.style.setProperty('--ar', String(Math.round(ar * 1000) / 1000));
     const img = car ? CAR_IMG : h.img;
     const alt = car ? (store.car.name + ' 3D 도해 · 구역별 소모품')
                     : ('우리 집 3D 평면도 · ' + h.label);
     box.innerHTML =
       '<img class="plan" src="' + img + '" alt="' + esc(alt) + '" decoding="async">' +
+      '<button class="planx" id="planExpand" type="button" aria-label="평면도 전체로 보기">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M20 9V4h-5M4 15v5h5"/></svg>' +
+      '</button>' +
       (car ? '' :
       '<button class="plancap" id="homeHouseCap" type="button" aria-label="우리 집 평면도 타입 바꾸기 · 지금 ' + h.label + '">' +
         '<span class="pc-ic" aria-hidden="true">🏠</span><span id="capName">' + esc(h.short) + '</span>' +
@@ -1930,10 +2106,14 @@
             '<span class="rb-dots"></span>' +
           '</button>';
       }).join('');
-    const hint = document.querySelector('#view-home .planhint');
-    if(hint) hint.textContent = car
-      ? '구역을 누르면 그 부위의 소모품이 열려요'
-      : '방을 누르면 그 공간의 생필품이 열려요';
+    const hint = $('#planHint');
+    if(hint) hint.textContent = planHintText();
+  }
+
+  function planHintText(){
+    const car = state.mode === 'car';
+    if(state.roomOpen) return car ? '다른 구역을 눌러 바로 바꿔요' : '다른 방을 눌러 바로 바꿔요';
+    return car ? '구역을 누르면 그 부위의 소모품이 열려요' : '방을 누르면 그 공간의 생필품이 열려요';
   }
 
   const SIG_DOT = [['red','dr','급함'], ['yellow','dy','곧 교체'], ['green','dg','여유']];
@@ -1957,15 +2137,116 @@
       dots.innerHTML = live.map(d => '<span class="' + d[1] + '">' + c[d[0]] + '</span>').join('');
       dots.hidden = !live.length;
 
+      /* 축소(분할) 상태의 작은 알약은 이름 옆 점 하나로 상태를 보여 준다 */
+      el.style.setProperty('--sigc', n === 0 ? '#B4AC9E' : c.red > 0 ? '#DE4B31' : c.yellow > 0 ? '#D69A22' : '#3F8C64');
+
       const desc = live.map(d => d[2] + ' ' + c[d[0]] + '개').join(', ');
       el.setAttribute('aria-label', name + ' ' + n + '개' + (desc ? ' · ' + desc : '') + ' · 목록 열기');
     });
+    syncRoomPane();
+  }
+
+  /* =========================================================
+     v12: 왼쪽 평면도 + 오른쪽 방 목록 (같은 홈 화면 안에서 분할)
+     state.roomOpen 에 구역 id가 들어 있으면 분할 상태다.
+     ========================================================= */
+  function paneRow(it){
+    const sig = signalOf(it), s = SIG[sig.level];
+    return '<div class="pitem" data-pid="' + it.id + '" role="button" tabindex="0" ' +
+        'aria-label="' + esc(it.name) + ' 상세 보기">' +
+      '<span class="pi-rail" style="background:' + s.bar + '"></span>' +
+      '<div class="pi-main">' +
+        '<div class="pi-top"><span class="pi-name">' + esc(it.name) + '</span>' +
+          '<span class="pi-dday" style="background:' + s.bg + ';color:' + s.fg + '">' + sig.label + '</span></div>' +
+        '<div class="pi-sub"><b>' + esc(it.lastBy) + '</b> · ' + fmtShort(it.lastReplaced) + ' 교체</div>' +
+      '</div>' +
+      '<button class="pi-done" type="button" data-done="' + it.id + '" ' +
+        'aria-label="' + esc(it.name) + ' 교체 완료">' + IC_CHECK + '</button>' +
+    '</div>';
+  }
+
+  function renderRoomPane(){
+    const pane = $('#roomPane');
+    if(!pane) return;
+    const id = state.roomOpen;
+    if(!id){ pane.innerHTML = ''; return; }
+    const z = anyZone(id);
+    if(!z){ pane.innerHTML = ''; return; }
+    const sp = spaceOf(id);
+    const list = roomItems(id).slice().sort(byDue);
+    const name = dispName(z);
+    const body = list.length
+      ? list.map(paneRow).join('')
+      : '<div class="rp-empty">' + sp.emoji + ' 아직 없어요<br>' +
+          (state.mode === 'car' ? '이 구역에 넣을 소모품을 골라 볼까요?' : '여기에 넣을 생필품을 골라 볼까요?') +
+          '<br><button class="rp-add" id="rpAdd" type="button">＋ 여기에 추가</button></div>';
+    pane.innerHTML =
+      '<div class="rp-card" style="--acc:' + sp.accent + ';--deep:' + sp.deep + ';--soft:' + sp.soft + '">' +
+        '<header class="rp-head">' +
+          '<span class="rp-emoji" style="background:' + sp.soft + ';color:' + sp.deep + '" aria-hidden="true">' + sp.emoji + '</span>' +
+          '<div class="rp-ttl"><b>' + esc(name) + '</b><span>· ' + list.length + '개</span></div>' +
+          '<button class="rp-all" id="rpClose" type="button" aria-label="전체 평면도로 돌아가기">전체</button>' +
+          '<button class="rp-x" id="rpX" type="button" aria-label="방 목록 닫기">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>' +
+          '</button>' +
+        '</header>' +
+        '<div class="rp-body">' + body + '</div>' +
+        '<div class="rp-foot">' +
+          '<button class="rp-more" id="rpMore" type="button">' + esc(name) + ' 전체 목록으로 보기 ›</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* 분할 상태에서 고른 방을 알약에 표시하고, 목록을 다시 그린다 */
+  function syncRoomPane(){
+    document.querySelectorAll('[data-room-badge]').forEach(b => {
+      b.classList.toggle('sel', !!state.roomOpen && b.dataset.roomBadge === state.roomOpen);
+    });
+    renderRoomPane();
+    renderRoomTabs();
+  }
+
+  /* 축소된 평면도 아래의 방 바로가기 — 손가락으로 누르기 쉬운 크기 */
+  function renderRoomTabs(){
+    const box = $('#roomTabs');
+    if(!box) return;
+    if(!state.roomOpen){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = modeZones().map(z => {
+      const n = roomItems(z.id).length, c = roomSigs(z.id);
+      const dot = n === 0 ? '#C9C2B4' : c.red > 0 ? '#DE4B31' : c.yellow > 0 ? '#D69A22' : '#3F8C64';
+      const on = z.id === state.roomOpen;
+      return '<button class="rtab' + (on ? ' sel' : '') + '" type="button" data-rtab="' + z.id + '" ' +
+          'aria-pressed="' + on + '" aria-label="' + esc(dispName(z)) + ' ' + n + '개 보기">' +
+        '<i style="background:' + dot + '" aria-hidden="true"></i>' +
+        '<span>' + esc(dispName(z)) + '</span><b>' + n + '</b>' +
+      '</button>';
+    }).join('');
+  }
+
+  /* zoneId를 주면 그 방으로 분할 열기/전환, null이면 전체 평면도로 복귀 */
+  function setRoomPane(zoneId){
+    const id = (zoneId && anyZone(zoneId)) ? zoneId : null;
+    state.roomOpen = id;
+    const wrap = $('#splitBox'), pane = $('#roomPane'), hint = $('#planHint');
+    if(!wrap || !pane) return;
+    wrap.classList.toggle('on', !!id);
+    pane.setAttribute('aria-hidden', id ? 'false' : 'true');
+    if(hint) hint.textContent = planHintText();
+    syncRoomPane();
+    fitPlan();
   }
 
   /* 평면도 카드는 그 집 이미지의 비율을 유지한 채 영역에 맞춰 줄인다 */
   function fitPlan(){
     const fit = $('#planFit'), box = $('#planBox');
     if(!fit || !box) return;
+    /* 분할 상태에서는 CSS(aspect-ratio)가 칸 폭에 맞춰 줄이므로 JS 크기 지정을 비운다 */
+    if(state.roomOpen){
+      if(box.style.width) box.style.width = '';
+      if(box.style.height) box.style.height = '';
+      return;
+    }
     const availW = fit.clientWidth, availH = fit.clientHeight;
     if(!availW || !availH) return;
     const ar = state.mode === 'car' ? CAR_AR : house().ar;
@@ -2006,8 +2287,10 @@
     if(state.mode === mode) return;
     state.mode = mode;
     state.scope = 'all';
+    state.roomOpen = null;
     if(state.tab === 'list') state.listMode = mode;
     buildPlan();
+    setRoomPane(null);
     applyView();
     renderAll();
     fitPlan();
@@ -2486,6 +2769,8 @@
     state.addSpace = state.addArea === 'car'
       ? CAR_ZONES[0].id
       : (zoneById(state.addSpace) ? state.addSpace : zoneList()[0].id);
+    /* 분할 패널의 빈 방에서 왔으면 그 방을 등록할 곳으로 미리 골라 둔다 */
+    if(pref.space && zonesOf(state.addArea).some(z => z.id === pref.space)) state.addSpace = pref.space;
     const title = ctx === 'car' ? '차 소모품 추가' : ctx === 'routine' ? '세탁·청소 루틴 추가' : '생필품 추가';
     $('#addTitle').textContent = title;
     $('#addSheet').setAttribute('aria-label', title);
@@ -2891,6 +3176,7 @@
     if(!store.car.enabled && state.addContext === 'car') state.addContext = 'home';
     if(!store.car.enabled && state.addArea === 'car') state.addArea = 'home';
     if(!store.car.enabled && state.scope.indexOf('space:car') === 0){ state.scope = 'all'; }
+    if(state.roomOpen && !modeZones().some(z => z.id === state.roomOpen)) setRoomPane(null);
     buildPlan();
     renderAll();
     renderSettings();
@@ -2934,6 +3220,7 @@
     store.house = id;
     saveStore();
     normalizeScope();
+    if(state.roomOpen && !anyZone(state.roomOpen)) setRoomPane(null);
     buildPlan();
     renderAll();
     renderSettings();
@@ -3156,7 +3443,21 @@
       return;
     }
 
-    // 방 → 하이라이트 후 해당 방 리스트
+    // v12 분할 뷰 — 전체 평면도로 복귀 / 방 전체 목록 / 빈 방에 추가
+    if(t.closest('#rpClose') || t.closest('#rpX') || t.closest('#planExpand')){ setRoomPane(null); return; }
+    if(t.closest('#rpMore')){
+      const rid = state.roomOpen;
+      setRoomPane(null);
+      if(rid) goList('space:' + rid);
+      return;
+    }
+    if(t.closest('#rpAdd')){ openAdd({ context: state.mode, space: state.roomOpen }); return; }
+
+    // 평면도 아래 방 바로가기 → 그 방으로 전환
+    const rtab = t.closest('[data-rtab]');
+    if(rtab){ if(state.roomOpen !== rtab.dataset.rtab) setRoomPane(rtab.dataset.rtab); return; }
+
+    // 방 → 하이라이트 후 같은 화면에서 좌우 분할(평면도 + 그 방 목록)
     const room = t.closest('.hot');
     if(room){
       if(room.dataset.go) return;
@@ -3166,12 +3467,12 @@
       setTimeout(function(){
         room.classList.remove('tapped');
         delete room.dataset.go;
-        goList('space:' + rid);
-      }, 120);
+        if(state.roomOpen !== rid) setRoomPane(rid);
+      }, 80);
       return;
     }
 
-    // 방 뱃지(이름·개수·신호등) → 같은 방 리스트
+    // 방 뱃지(이름·개수·신호등) → 같은 방 분할 열기/전환
     const rb = t.closest('[data-room-badge]');
     if(rb){
       if(rb.dataset.go) return;
@@ -3182,8 +3483,8 @@
       setTimeout(function(){
         if(hot) hot.classList.remove('tapped');
         delete rb.dataset.go;
-        goList('space:' + rid);
-      }, 120);
+        if(state.roomOpen !== rid) setRoomPane(rid);
+      }, 80);
       return;
     }
 
@@ -3230,6 +3531,10 @@
       completeItem(done.dataset.done);
       return;
     }
+
+    // 분할 패널의 항목 → 상세
+    const pitem = t.closest('.pitem');
+    if(pitem){ openDetail(pitem.dataset.pid); return; }
 
     // 카드 → 상세
     const card = t.closest('.item');
@@ -3366,11 +3671,17 @@
   });
 
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ closeSheets(); }
+    if(e.key === 'Escape'){
+      const sheetOpen = ['#detailSheet','#addSheet','#houseSheet','#renameSheet']
+        .some(s => { const el = $(s); return el && el.classList.contains('show'); });
+      if(sheetOpen) closeSheets();
+      else if(state.roomOpen) setRoomPane(null);
+    }
     if(e.key === 'Enter' && document.activeElement){
       const a = document.activeElement;
       if(a.classList.contains('item')) openDetail(a.dataset.id);
       else if(a.classList.contains('rt-row')) openDetail(a.dataset.rtId);
+      else if(a.classList.contains('pitem')) openDetail(a.dataset.pid);
     }
   });
 

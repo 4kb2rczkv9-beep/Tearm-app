@@ -272,32 +272,62 @@
   .plancap svg{width:10px;height:10px;stroke-width:3.2;color:#A9998A;flex:none}
 
   /* =========================================================
-     모드 전환 칩 (v9) — 🏠 우리 집 ↔ 🚗 내 차
+     모드 전환 칩 (v11) — 🏠 생필품 · 🧺 세탁·청소 · 🚗 내 차
+     320px에서도 3개가 한 줄에 들어가도록 글자·여백을 좁게 잡고,
+     급한 개수는 폭을 늘리지 않는 모서리 배지로 얹는다.
      ========================================================= */
-  .modebar{flex:none;display:flex;gap:6px;margin:2px 0 8px}
+  .modebar{
+    flex:none;display:flex;gap:4px;margin:3px 0 9px;padding:3px;
+    border-radius:14px;background:#EEEAE0;
+    box-shadow:inset 0 1px 2px rgba(70,54,32,.075);
+  }
   .mchip{
-    position:relative;flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
-    border:1px solid rgba(120,95,60,.18);background:#fff;color:#6E6250;
-    padding:8px 8px;border-radius:12px;cursor:pointer;font-family:inherit;
-    font-size:11.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;
-    box-shadow:0 1px 2px rgba(90,62,30,.04);
-    transition:background .18s,color .18s,border-color .18s,box-shadow .18s;
+    position:relative;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    border:0;background:transparent;color:#6E6250;
+    padding:8px 5px;border-radius:11px;cursor:pointer;font-family:inherit;
+    font-size:11.5px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;
+    transition:background .18s,color .18s,box-shadow .18s;
   }
   .mchip .mi{font-size:12.5px;line-height:1;flex:none}
   .mchip .mn{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .mchip .mh{flex:none;font-size:10px;font-weight:700;color:#A9998A}
-  .mchip .mred{
-    flex:none;display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:800;
-    color:#B93A22;background:#FCEBE7;border-radius:999px;padding:1px 4px;line-height:1.35;
-    font-variant-numeric:tabular-nums;
+  .mchip.on{
+    background:#fff;color:#201C16;
+    box-shadow:0 1px 2px rgba(90,62,30,.16), 0 7px 14px -11px rgba(60,40,20,.85);
   }
-  .mchip .mred::before{content:"";width:4.5px;height:4.5px;border-radius:50%;background:#EF4444;flex:none}
-  .mchip.on{background:#241F19;border-color:#241F19;color:#fff;box-shadow:0 8px 16px -12px rgba(36,31,25,.95)}
-  .mchip.on .mh{color:rgba(255,255,255,.6)}
+  .mchip .mred{
+    position:absolute;top:-4px;right:-2px;min-width:16px;height:16px;padding:0 4px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#D2533A;color:#fff;border-radius:999px;font-size:9px;font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1;
+    box-shadow:0 0 0 1.5px #F5F1E8, 0 2px 5px rgba(120,40,20,.35);
+  }
   .mchip:active{transform:scale(.985)}
+  @media (max-width:360px){
+    .modebar{gap:3px;padding:2.5px}
+    .mchip{font-size:10.5px;padding:7px 3px;gap:3px;letter-spacing:-.5px}
+    .mchip .mi{font-size:11px}
+    .mchip .mred{min-width:14px;height:14px;font-size:8.5px;top:-3px}
+  }
 
   /* 차량 도해는 넘치는 쪽을 조금 잘라 카드에 꽉 채운다 */
   .planbox.car img.plan{object-position:center 50%}
+
+  /* =========================================================
+     홈 모드별 화면 (v11)
+     생필품·내 차는 평면도/도해가 화면을 꽉 채우고,
+     세탁·청소는 목록이라 위에서 아래로 스크롤한다.
+     ========================================================= */
+  #homeGoods{flex:1;min-height:0;display:flex;flex-direction:column}
+  #homeRoutine{padding:0 0 2px}
+  #view-home.mode-routine{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #view-home.mode-routine .rt-hero{margin-top:2px}
+
+  .listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:7px 2px 11px}
+  .listhead .page-title{margin:0}
+  .listmeta{flex:none;font-size:11px;font-weight:800;color:#A9998A;letter-spacing:-.15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #modeChips .fchip{display:inline-flex;align-items:center;gap:3px}
+  #modeChips .fchip i{font-style:normal;font-size:11px;line-height:1}
+  #view-list .spbanner{margin-top:1px}
 
   /* =========================================================
      + 추가 시트 (v9) — 추천 목록 / 직접 입력
@@ -477,6 +507,10 @@
   .it-main{flex:1;min-width:0}
   .it-top{display:flex;align-items:center;gap:7px;min-width:0}
   .it-name{font-size:14px;font-weight:800;letter-spacing:-.42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it-mode{
+    flex:none;font-size:9px;font-weight:800;color:#2F6A83;background:#E7F1F6;
+    border-radius:999px;padding:1px 5px;letter-spacing:-.1px;line-height:1.5;
+  }
   .dday{
     margin-left:auto;flex:none;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;
     font-variant-numeric:tabular-nums;letter-spacing:-.2px;
@@ -866,16 +900,6 @@
           </div>
           <div class="today-line" id="todayLine"></div>
         </div>
-        <div class="subhead" id="listBrand" hidden>
-          <button class="btn-back" id="btnBack" type="button" aria-label="홈 화면으로 돌아가기">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg>
-            <span>홈</span>
-          </button>
-          <div class="subhead-txt">
-            <div class="subhead-title" id="subTitle">전체 생필품</div>
-            <div class="subhead-meta" id="subMeta"></div>
-          </div>
-        </div>
         <div class="appbar-right" style="display:flex;align-items:center;gap:7px;flex:none">
           <button class="me-mini" id="meToggle" type="button" aria-label="지금 나 바꾸기">
             <span class="av av-a" id="meAv">전</span>
@@ -894,53 +918,92 @@
       <!-- ================= HOME ================= -->
       <main class="view" id="view-home">
 
-        <!-- 모드 전환 칩 (v9) : 🏠 우리 집 ↔ 🚗 내 차 -->
-        <div class="modebar" id="modeBar" role="group" aria-label="집과 차 전환"></div>
+        <!-- 모드 전환 칩 (v11) : 🏠 생필품 · 🧺 세탁·청소 · 🚗 내 차 -->
+        <div class="modebar" id="modeBar" role="group" aria-label="생필품·세탁청소·내 차 전환"></div>
 
-        <!-- 신호등 요약 -->
-        <section class="traffic" role="group" aria-label="생필품 상태 요약">
-          <div class="traffic-lamps">
-            <button class="tseg red" data-sig="red" type="button">
-              <span class="lamp" aria-hidden="true"></span>
-              <b class="n" id="nRed">0</b>
-              <span class="t">급함·지남</span>
+        <!-- 🏠 생필품 / 🚗 내 차 : 신호등 요약 + 3D 평면도·도해 -->
+        <div id="homeGoods">
+          <section class="traffic" id="trafficBox" role="group" aria-label="생필품 상태 요약">
+            <div class="traffic-lamps">
+              <button class="tseg red" data-sig="red" type="button">
+                <span class="lamp" aria-hidden="true"></span>
+                <b class="n" id="nRed">0</b>
+                <span class="t">급함·지남</span>
+              </button>
+              <button class="tseg yellow" data-sig="yellow" type="button">
+                <span class="lamp" aria-hidden="true"></span>
+                <b class="n" id="nYellow">0</b>
+                <span class="t">곧 교체</span>
+              </button>
+              <button class="tseg green" data-sig="green" type="button">
+                <span class="lamp" aria-hidden="true"></span>
+                <b class="n" id="nGreen">0</b>
+                <span class="t">여유</span>
+              </button>
+            </div>
+            <button class="traffic-foot" id="trafficFoot" type="button">
+              <span class="tf-txt" id="trafficFootTxt"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>
             </button>
-            <button class="tseg yellow" data-sig="yellow" type="button">
-              <span class="lamp" aria-hidden="true"></span>
-              <b class="n" id="nYellow">0</b>
-              <span class="t">곧 교체</span>
-            </button>
-            <button class="tseg green" data-sig="green" type="button">
-              <span class="lamp" aria-hidden="true"></span>
-              <b class="n" id="nGreen">0</b>
-              <span class="t">여유</span>
-            </button>
-          </div>
-          <button class="traffic-foot" id="trafficFoot" type="button">
-            <span class="tf-txt" id="trafficFootTxt"></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>
-          </button>
-        </section>
+          </section>
 
-        <!-- 3D 실제 아파트 평면도 -->
-        <section class="planstage" aria-label="우리 집 3D 평면도 · 공간별 생필품">
-          <div class="planfit" id="planFit">
-            <div class="planbox" id="planBox"></div>
+          <!-- 3D 실제 아파트 평면도 / 차량 도해 -->
+          <section class="planstage" aria-label="우리 집 3D 평면도 · 공간별 생필품">
+            <div class="planfit" id="planFit">
+              <div class="planbox" id="planBox"></div>
+            </div>
+            <p class="planhint">방을 누르면 그 공간의 생필품이 열려요</p>
+          </section>
+        </div>
+
+        <!-- 🧺 세탁·청소 : 이번 주 요약 + 주기별 원탭 체크 보드 -->
+        <div id="homeRoutine" hidden>
+          <section class="rt-hero" aria-label="이번 주 세탁·청소 요약">
+            <div class="rt-kicker">이번 주 빨래·청소</div>
+            <div class="rt-big"><b id="rtLeft">0</b><span>개 남았어요</span></div>
+            <div class="rt-sub" id="rtSub"></div>
+            <div class="rt-bar" role="img" aria-label="이번 주 진행률"><i id="rtBar" style="width:0%"></i></div>
+            <div class="rt-bartxt">
+              <span id="rtDoneTxt">이번 주 <b>0</b>개 완료</span>
+              <span id="rtWeekTxt"></span>
+            </div>
+          </section>
+
+          <div class="rt-filters" id="rtFilters" role="group" aria-label="세탁·청소 필터">
+            <button class="fchip" data-rt="all" type="button">전체</button>
+            <button class="fchip red" data-rt="due" type="button">🔴 지남·오늘</button>
+            <button class="fchip yellow" data-rt="week" type="button">🟡 이번 주</button>
+            <button class="fchip" data-rt="wash" type="button">🧺 빨래</button>
+            <button class="fchip" data-rt="clean" type="button">🧽 청소</button>
           </div>
-          <p class="planhint">방을 누르면 그 공간의 생필품이 열려요</p>
-        </section>
+
+          <div id="rtList"></div>
+          <button class="btn-soft rt-add" id="rtAdd" type="button">＋ 세탁·청소 루틴 추가</button>
+          <p class="foot-note">
+            동그라미를 누르면 오늘 날짜로 기록되고 다음 주기가 자동으로 잡혀요.<br>
+            한 번 누른 뒤 3초 동안 되돌릴 수 있어요.
+          </p>
+        </div>
       </main>
 
-      <!-- ================= LIST (생필품 서브뷰) ================= -->
+      <!-- ================= LIST (전체 모아보기) ================= -->
       <main class="view" id="view-list" hidden>
+        <div class="listhead">
+          <h1 class="page-title" id="subTitle">목록</h1>
+          <div class="listmeta" id="subMeta"></div>
+        </div>
         <div class="spbanner" id="roomBanner" hidden></div>
-        <div class="filters" id="listFilters" role="group" aria-label="생필품 필터">
-          <div class="frow">
-            <button class="fchip" data-scope="all" type="button">전체</button>
+        <div class="filters" id="listFilters" role="group" aria-label="목록 필터">
+          <div class="frow" id="modeChips">
+            <button class="fchip" data-listmode="all" type="button"><i>📋</i> 전체</button>
+            <button class="fchip" data-listmode="home" type="button"><i>🏠</i> 생필품</button>
+            <button class="fchip" data-listmode="routine" type="button"><i>🧺</i> 세탁·청소</button>
+            <button class="fchip" data-listmode="car" type="button"><i>🚗</i> 내 차</button>
+          </div>
+          <div class="frow" id="sigChips">
             <button class="fchip red" data-scope="sig:red" type="button">🔴 급함·지남</button>
             <button class="fchip yellow" data-scope="sig:yellow" type="button">🟡 곧 교체</button>
             <button class="fchip green" data-scope="sig:green" type="button">🟢 여유</button>
-            <button class="fchip" data-scope="routine" type="button">🧺 세탁·청소</button>
           </div>
           <div class="frow" id="spaceChips"></div>
         </div>
@@ -948,37 +1011,6 @@
         <p class="foot-note">
           카드를 누르면 상세·이력이 열려요.<br>
           <b>교체 완료</b>는 3초 동안 되돌릴 수 있어요.
-        </p>
-      </main>
-
-      <!-- ================= ROUTINE (세탁·청소) ================= -->
-      <main class="view" id="view-routine" hidden>
-        <h1 class="page-title">세탁·청소</h1>
-
-        <section class="rt-hero" aria-label="이번 주 세탁·청소 요약">
-          <div class="rt-kicker">이번 주 빨래·청소</div>
-          <div class="rt-big"><b id="rtLeft">0</b><span>개 남았어요</span></div>
-          <div class="rt-sub" id="rtSub"></div>
-          <div class="rt-bar" role="img" aria-label="이번 주 진행률"><i id="rtBar" style="width:0%"></i></div>
-          <div class="rt-bartxt">
-            <span id="rtDoneTxt">이번 주 <b>0</b>개 완료</span>
-            <span id="rtWeekTxt"></span>
-          </div>
-        </section>
-
-        <div class="rt-filters" id="rtFilters" role="group" aria-label="세탁·청소 필터">
-          <button class="fchip" data-rt="all" type="button">전체</button>
-          <button class="fchip red" data-rt="due" type="button">🔴 지남·오늘</button>
-          <button class="fchip yellow" data-rt="week" type="button">🟡 이번 주</button>
-          <button class="fchip" data-rt="wash" type="button">🧺 빨래</button>
-          <button class="fchip" data-rt="clean" type="button">🧽 청소</button>
-        </div>
-
-        <div id="rtList"></div>
-        <button class="btn-soft rt-add" id="rtAdd" type="button">＋ 세탁·청소 루틴 추가</button>
-        <p class="foot-note">
-          동그라미를 누르면 오늘 날짜로 기록되고 다음 주기가 자동으로 잡혀요.<br>
-          한 번 누른 뒤 3초 동안 되돌릴 수 있어요.
         </p>
       </main>
 
@@ -1132,7 +1164,7 @@
         <div class="card">
           <div class="row"><span class="row-label">개인정보처리방침</span><span class="row-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
           <div class="row"><span class="row-label">오픈소스 라이선스</span><span class="row-value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
-          <div class="row"><span class="row-label">버전</span><span class="row-value">1.0.0 (세탁·청소 루틴 · 내 차)</span></div>
+          <div class="row"><span class="row-label">버전</span><span class="row-value">1.1.0 (3단 전환 · 세탁·청소 홈)</span></div>
         </div>
         <p class="settings-foot">평면도 타입과 방 이름은 이 기기에 저장돼 새로 고쳐도 그대로 남습니다.<br>생필품·이력은 프로토타입 메모리에만 있어 새로 고치면 처음으로 돌아갑니다.</p>
       </main>
@@ -1143,10 +1175,9 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 10.6 12 4.2l7.8 6.4V19a1.4 1.4 0 0 1-1.4 1.4H5.6A1.4 1.4 0 0 1 4.2 19z"/><path d="M9.6 20.4v-6.2h4.8v6.2"/></svg>
           <span>홈</span>
         </button>
-        <button class="tab" data-tab="routine" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="3.4" width="15.6" height="17.2" rx="2.6"/><circle cx="12" cy="13.4" r="4.1"/><path d="M7.8 6.6h.01M10.4 6.6h.01"/></svg>
-          <span>세탁·청소</span>
-          <span class="tdot" id="rtDot" hidden>0</span>
+        <button class="tab" data-tab="list" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 6.4h11M8.6 12h11M8.6 17.6h11"/><path d="M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></svg>
+          <span>목록</span>
         </button>
         <button class="tab" data-tab="family" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.4" r="3.1"/><path d="M3.7 19.2c.6-2.9 2.7-4.5 5.3-4.5s4.7 1.6 5.3 4.5"/><path d="M15.9 5.7a2.9 2.9 0 0 1 0 5.7"/><path d="M17.3 14.8c1.5.5 2.5 1.7 2.8 3.4"/></svg>
@@ -1171,18 +1202,18 @@
     </div>
 
     <!-- add sheet -->
-    <div class="sheet" id="addSheet" role="dialog" aria-modal="true" aria-label="생필품 추가">
+    <div class="sheet" id="addSheet" role="dialog" aria-modal="true" aria-label="항목 추가">
       <div class="grab"></div>
       <div class="sheet-fixed">
         <div class="sheet-top">
-          <h2>생필품 추가</h2>
+          <h2 id="addTitle">생필품 추가</h2>
           <button class="close-btn" id="closeAdd" type="button" aria-label="닫기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
       </div>
       <div class="sheet-inner">
-        <p class="hint" style="margin:0 2px 6px">추천 목록에서 누르면 구역·주기·알림 시점까지 자동으로 들어가요.</p>
+        <p class="hint" style="margin:0 2px 6px" id="addLead">추천 목록에서 누르면 구역·주기·알림 시점까지 자동으로 들어가요.</p>
         <p class="hint" id="addWhereTxt" style="margin:0 2px 10px;color:#A9703F"></p>
         <div class="seg" id="addTabs" role="tablist">
           <button type="button" data-addtab="reco" class="on" role="tab">🧺 추천 목록에서 고르기</button>
@@ -1430,10 +1461,10 @@
   ];
 
   /* 이 기기에 남기는 설정 (집 타입 · 방 이름 · 차량)
-     v10부터 키를 checkon.v10으로 쓰고, 예전 키(tearm.v9·tearm.v7)는
+     v11부터 키를 checkon.v11으로 쓰고, 예전 키(checkon.v10·tearm.v9·tearm.v7)는
      처음 한 번만 읽어 옮긴다. 값은 다음 저장 때 새 키로 넘어간다. */
-  const STORE_KEY = 'checkon.v10';
-  const LEGACY_KEYS = ['tearm.v9', 'tearm.v7'];
+  const STORE_KEY = 'checkon.v11';
+  const LEGACY_KEYS = ['checkon.v10', 'tearm.v9', 'tearm.v7'];
   const store = {
     house:'apt34',
     names:{ oneroom:{}, tworoom:{}, apt34:{} },
@@ -1724,11 +1755,11 @@
   ];
 
   const state = {
-    tab: 'home',
-    view: 'home',          // home | list
-    mode: 'home',          // home | car
+    tab: 'home',           // home | list | family | settings
+    mode: 'home',          // home(생필품) | routine(세탁·청소) | car(내 차)
+    listMode: 'all',       // all | home | routine | car — 목록 탭에서 보는 범위
     me: '영민',
-    scope: 'all',          // all | urgent | space:<id>
+    scope: 'all',          // all | urgent | sig:<cat> | space:<id>
     detailId: null,
     editMode: false,
     deleteArmed: false,
@@ -1736,11 +1767,12 @@
     toastTimer: null,
     undo: null,
     addSpace: 'bath',
-    addArea: 'home',       // home | car
+    addArea: 'home',       // home | car (직접 입력)
     addTab: 'reco',        // reco | manual
+    addContext: 'home',    // home | routine | car — 추가 시트 추천의 갈래
     recoCat: 'all',
     addRoutine: '',        // '' | wash | clean (직접 입력할 때)
-    rtFilter: 'all'        // all | due | week | wash | clean (세탁·청소 탭)
+    rtFilter: 'all'        // all | due | week | wash | clean (세탁·청소 홈)
   };
 
   /* =========================================================
@@ -1750,10 +1782,13 @@
   const daysLeft = it => diffDays(TODAY, nextDue(it));
   const byDue = (a,b) => (nextDue(a) - nextDue(b)) || a.name.localeCompare(b.name, 'ko');
 
-  /* 집 모드 / 차 모드 구분 (v9) */
-  const itemsIn = mode => items.filter(it => areaOf(it.space) === mode);
+  /* v11: 세 갈래 모드 — 생필품(home) · 세탁·청소(routine) · 내 차(car)
+     세탁·청소 루틴도 집 공간에 살지만, 생필품 집계·평면도 숫자에서는 빠진다. */
+  const itemMode = it => areaOf(it.space) === 'car' ? 'car' : (it.routine ? 'routine' : 'home');
+  const itemsIn = mode => items.filter(it => itemMode(it) === mode);
   const modeItems = () => itemsIn(state.mode);
   const redCount = mode => itemsIn(mode).filter(it => daysLeft(it) <= 0).length;
+  const modeName = mode => mode === 'car' ? (store.car.name || '내 차') : mode === 'routine' ? '세탁·청소' : '생필품';
 
   function signalOf(it){
     const d = daysLeft(it);
@@ -1763,7 +1798,8 @@
     return { level:'ok', label:'D-' + d };
   }
   function roomItems(zoneId){
-    return items.filter(i => zoneIdOf(i.space) === zoneId);
+    const isCar = !!carZoneById(zoneId);
+    return items.filter(i => zoneIdOf(i.space) === zoneId && (isCar || !i.routine));
   }
   /* 방 뱃지용 신호등 개수 (상단 요약과 같은 기준: 지남·오늘=빨강, ~7일=노랑, 나머지=초록) */
   function roomSigs(zoneId){
@@ -1940,44 +1976,43 @@
   }
 
   /* =========================================================
-     렌더: 🏠 우리 집 ↔ 🚗 내 차 전환 칩 (v9)
+     렌더: 🏠 생필품 · 🧺 세탁·청소 · 🚗 내 차 전환 칩 (v11)
      ========================================================= */
   function renderModeBar(){
     const bar = $('#modeBar');
     if(!bar) return;
-    if(!store.car.enabled){ bar.hidden = true; bar.innerHTML = ''; return; }
     bar.hidden = false;
-    const h = house();
-    const hRed = redCount('home'), cRed = redCount('car');
     const cname = store.car.name || '내 차';
-    bar.innerHTML =
-      '<button class="mchip' + (state.mode === 'home' ? ' on' : '') + '" data-mode="home" type="button" ' +
-        'aria-pressed="' + (state.mode === 'home') + '" aria-label="우리 집 보기 · ' + h.label + '">' +
-        '<span class="mi" aria-hidden="true">🏠</span><span class="mn">우리 집</span>' +
-        '<span class="mh">' + esc(h.short) + '</span>' +
-        (state.mode !== 'home' && hRed ? '<span class="mred">' + hRed + '</span>' : '') +
-      '</button>' +
-      '<button class="mchip' + (state.mode === 'car' ? ' on' : '') + '" data-mode="car" type="button" ' +
-        'aria-pressed="' + (state.mode === 'car') + '" aria-label="' + esc(cname) + ' 보기">' +
-        '<span class="mi" aria-hidden="true">🚗</span><span class="mn">' + esc(cname) + '</span>' +
-        (state.mode !== 'car' && cRed ? '<span class="mred">' + cRed + '</span>' : '') +
+    const modes = [
+      { key:'home',    emoji:'🏠', label:'생필품' },
+      { key:'routine', emoji:'🧺', label:'세탁·청소' },
+      { key:'car',     emoji:'🚗', label:cname }
+    ].filter(m => m.key !== 'car' || store.car.enabled);
+    bar.innerHTML = modes.map(m => {
+      const on = state.mode === m.key;
+      const n = on ? 0 : redCount(m.key);
+      return '<button class="mchip' + (on ? ' on' : '') + '" data-mode="' + m.key + '" type="button" ' +
+        'aria-pressed="' + on + '" aria-label="' + esc(m.label) + ' 보기' +
+          (n ? ' · 지남·오늘 ' + n + '개' : '') + '">' +
+        '<span class="mi" aria-hidden="true">' + m.emoji + '</span><span class="mn">' + esc(m.label) + '</span>' +
+        (n ? '<span class="mred">' + (n > 9 ? '9+' : n) + '</span>' : '') +
       '</button>';
+    }).join('');
   }
 
   function setMode(mode){
     if(mode === 'car' && !store.car.enabled) return;
-    mode = mode === 'car' ? 'car' : 'home';
+    mode = (mode === 'routine' || mode === 'car') ? mode : 'home';
     if(state.mode === mode) return;
     state.mode = mode;
     state.scope = 'all';
-    state.tab = 'home';
-    state.view = 'home';
-    $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
+    if(state.tab === 'list') state.listMode = mode;
     buildPlan();
     applyView();
     renderAll();
     fitPlan();
-    $('#view-home').scrollTop = 0;
+    const v = document.querySelector('.view:not([hidden])');
+    if(v) v.scrollTop = 0;
   }
 
   /* =========================================================
@@ -2004,7 +2039,11 @@
     $('#nYellow').textContent = c.yellow;
     $('#nGreen').textContent = c.green;
 
-    const noun = state.mode === 'car' ? '차 소모품' : '생필품';
+    const car = state.mode === 'car';
+    const tb = $('#trafficBox');
+    if(tb) tb.setAttribute('aria-label', car ? '차 소모품 상태 요약' : '생필품 상태 요약');
+
+    const noun = car ? '차 소모품' : '생필품';
     const most = pool.slice().sort(byDue)[0];
     let foot = '전체 ' + noun + ' <b>' + pool.length + '개</b> 보기';
     if(most && daysLeft(most) <= 0){
@@ -2019,8 +2058,12 @@
   /* =========================================================
      렌더: 생필품 리스트
      ========================================================= */
+  /* 목록 탭은 모드 칩(전체·생필품·세탁·청소·내 차)으로 범위를 정한다 */
+  function listPool(){
+    return state.listMode === 'all' ? items.slice() : itemsIn(state.listMode);
+  }
   function visibleItems(){
-    let list = modeItems().slice();
+    let list = listPool();
     if(state.scope === 'urgent'){
       list = list.filter(it => daysLeft(it) <= 7);
     } else if(state.scope.indexOf('sig:') === 0){
@@ -2029,27 +2072,27 @@
     } else if(state.scope.indexOf('space:') === 0){
       const id = state.scope.slice(6);
       list = list.filter(it => zoneIdOf(it.space) === id);
-    } else if(state.scope === 'routine'){
-      list = list.filter(it => it.routine);
     }
-    return list.sort(byDue);
+    return list.slice().sort(byDue);
   }
 
   function itemHTML(it){
     const sig = signalOf(it), s = SIG[sig.level], sp = spaceOf(it.space);
+    const rt = !!it.routine;
     return '<article class="item' + (state.flashId === it.id ? ' flash' : '') + '" data-id="' + it.id + '" ' +
       'tabindex="0" role="button" aria-label="' + esc(it.name) + ' 상세 보기">' +
       '<span class="rail" style="background:' + s.bar + '"></span>' +
       '<div class="it-main">' +
         '<div class="it-top">' +
           '<span class="it-name">' + esc(it.name) + '</span>' +
+          (rt ? '<span class="it-mode">🧺 루틴</span>' : '') +
           '<span class="dday" style="background:' + s.bg + ';color:' + s.fg + '">' + sig.label + '</span>' +
         '</div>' +
         '<div class="it-bot">' +
           '<span class="it-space"><i style="background:' + sp.accent + '"></i>' + sp.name + '</span>' +
-          '<span class="it-last"><b>' + esc(it.lastBy) + '</b> · ' + fmtShort(it.lastReplaced) + ' 교체</span>' +
-          '<button class="btn-done" data-done="' + it.id + '" type="button" aria-label="' + esc(it.name) + ' 교체 완료">' +
-            IC_CHECK + '<span>교체 완료</span>' +
+          '<span class="it-last"><b>' + esc(it.lastBy) + '</b> · ' + fmtShort(it.lastReplaced) + (rt ? ' 완료' : ' 교체') + '</span>' +
+          '<button class="btn-done" data-done="' + it.id + '" type="button" aria-label="' + esc(it.name) + ' ' + (rt ? '오늘 완료로 체크' : '교체 완료') + '">' +
+            IC_CHECK + '<span>' + (rt ? '오늘 완료' : '교체 완료') + '</span>' +
           '</button>' +
         '</div>' +
       '</div>' +
@@ -2060,7 +2103,7 @@
     const box = $('#roomBanner');
     if(state.scope.indexOf('space:') === 0){
       const sp = spaceOf(state.scope.slice(6));
-      const n = roomItems(sp.id).length;
+      const n = listPool().filter(it => zoneIdOf(it.space) === sp.id).length;
       const b = roomBadge(sp.id);
       let alert;
       if(b.level === 'ok'){
@@ -2090,52 +2133,54 @@
 
   function renderList(){
     const list = visibleItems();
-
-    let title = state.mode === 'car' ? '전체 차 소모품' : '전체 생필품', em = '', meta = list.length + '개 · 교체일 가까운 순';
-    if(state.scope === 'urgent'){ title = '급한 것만'; em = '⚡'; }
+    const MODE_TITLE = {
+      all: '전체 모아보기',
+      home: '🏠 생필품',
+      routine: '🧺 세탁·청소',
+      car: '🚗 ' + (store.car.name || '내 차')
+    };
+    let title = MODE_TITLE[state.listMode] || '목록';
+    if(state.scope === 'urgent') title = '⚡ 급한 것만';
     else if(state.scope.indexOf('sig:') === 0){
       const cat = state.scope.slice(4);
-      const M = { red:['급함·지남','🔴'], yellow:['곧 교체','🟡'], green:['여유','🟢'] }[cat] || ['생필품',''];
-      title = M[0]; em = M[1];
-      meta = list.length + '개 · 교체일 가까운 순';
+      const M = { red:['급함·지남','🔴'], yellow:['곧 교체','🟡'], green:['여유','🟢'] }[cat];
+      if(M) title = M[1] + ' ' + M[0];
     }
     else if(state.scope.indexOf('space:') === 0){
       const z = spaceOf(state.scope.slice(6));
       title = z.emoji + ' ' + z.name;
-      em = '';
-      meta = list.length + '개 · 교체일 가까운 순';
     }
-    else if(state.scope === 'routine'){
-      title = '세탁·청소';
-      em = '🧺';
-      meta = list.length + '개 · 교체일 가까운 순';
-    }
-    $('#subTitle').textContent = (em ? em + ' ' : '') + title;
-    $('#subMeta').textContent = meta;
+    $('#subTitle').textContent = title;
+    $('#subMeta').textContent = list.length + '개 · 교체일 순';
 
-    $$('#listFilters .fchip').forEach(b => b.classList.toggle('on', b.dataset.scope === state.scope));
-    $$('#listFilters [data-scope="routine"]').forEach(b => { b.hidden = state.mode === 'car'; });
+    $$('#modeChips .fchip').forEach(b => {
+      b.hidden = b.dataset.listmode === 'car' && !store.car.enabled;
+      b.classList.toggle('on', b.dataset.listmode === state.listMode);
+    });
+    $$('#sigChips .fchip').forEach(b => b.classList.toggle('on', b.dataset.scope === state.scope));
     renderSpaceChips();
 
     renderBanner();
 
     if(!list.length){
       const msg = state.scope === 'urgent'
-        ? '지금 급한 생필품이 없어요. 여유롭네요!'
+        ? '지금 급한 항목이 없어요. 여유롭네요!'
         : state.scope === 'sig:red'
           ? '지금 바로 챙길 게 없어요. 깔끔해요!'
           : state.scope === 'sig:yellow'
-            ? '일주일 안에 교체할 게 없어요.'
+            ? '일주일 안에 할 게 없어요.'
             : state.scope === 'sig:green'
-              ? '여유로운 생필품이 아직 없어요.'
+              ? '여유로운 항목이 아직 없어요.'
               : state.scope.indexOf('space:') === 0
-                ? '이 공간에 등록된 생필품이 없어요.'
-                : state.scope === 'routine'
+                ? '이 공간에 등록된 항목이 없어요.'
+                : state.listMode === 'routine'
                   ? '등록된 세탁·청소 루틴이 없어요.'
-                  : '아직 등록된 생필품이 없어요.';
-      const cta = state.scope === 'all'
-        ? '<button class="btn-soft" style="flex:none;padding:8px 14px" data-act="add" type="button">＋ 생필품 추가</button>'
-        : '<button class="btn-soft" style="flex:none;padding:8px 14px" data-scope="all" type="button">전체 보기</button>';
+                  : state.listMode === 'car'
+                    ? '등록된 차 소모품이 없어요.'
+                    : '아직 등록된 항목이 없어요.';
+      const cta = state.scope !== 'all'
+        ? '<button class="btn-soft" style="flex:none;padding:8px 14px" data-scope="all" type="button">전체 보기</button>'
+        : '<button class="btn-soft" style="flex:none;padding:8px 14px" data-act="add" type="button">＋ 항목 추가</button>';
       $('#list').innerHTML = '<div class="empty">' + IC_EMPTY + '<p>' + msg + '</p>' + cta + '</div>';
       return;
     }
@@ -2149,7 +2194,6 @@
     renderEntry();
     renderList();
     renderRoutine();
-    renderTabDot();
     if(state.detailId) renderDetail();
     state.flashId = null;
   }
@@ -2245,22 +2289,19 @@
     $('#rtList').innerHTML = html;
   }
 
-  /* 세탁·청소 탭의 빨간 점·개수 (지난·오늘 빨래·청소) */
-  function renderTabDot(){
-    const el = $('#rtDot');
-    if(!el) return;
-    const n = routineItems().filter(it => daysLeft(it) <= 0).length;
-    el.textContent = n > 9 ? '9+' : String(n);
-    el.hidden = n === 0;
-    const tab = el.closest('.tab');
-    if(tab) tab.setAttribute('aria-label', '세탁·청소' + (n ? ' · 지난·오늘 ' + n + '개' : ''));
-  }
+  /* (v11) 세탁·청소 탭 점은 없어짐 — 세 모드 칩의 빨간 배지가 대신한다 */
 
-  /* 리스트 상단의 공간 칩은 지금 집 타입의 구역으로 그린다 */
+  /* 리스트 상단의 공간 칩은 목록 범위(모드)의 구역으로 그린다 */
   function renderSpaceChips(){
     const box = $('#spaceChips');
     if(!box) return;
-    box.innerHTML = modeZones().map(z => {
+    if(state.listMode === 'all'){
+      box.innerHTML = '';
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = zonesOf(state.listMode).map(z => {
       const sp = zoneView(z);
       return '<button class="fchip" data-scope="space:' + z.id + '" type="button">' + sp.emoji + ' ' + esc(sp.name) + '</button>';
     }).join('');
@@ -2433,13 +2474,21 @@
   function openAdd(pref){
     hideToast();
     closeSheets();
+    pref = pref || {};
+    /* 지금 보고 있는 모드(또는 목록 범위)에 맞는 추천 탭을 먼저 연다 */
+    let ctx = pref.context || ((state.tab === 'list' && state.listMode !== 'all') ? state.listMode : state.mode);
+    if(ctx === 'car' && !store.car.enabled) ctx = 'home';
+    state.addContext = ctx;
     state.addTab = 'reco';
-    state.recoCat = (pref && pref.recoCat) || 'all';
-    state.addRoutine = '';
-    state.addArea = (state.mode === 'car' && store.car.enabled) ? 'car' : 'home';
+    state.recoCat = pref.recoCat || 'all';
+    state.addRoutine = ctx === 'routine' ? 'wash' : '';
+    state.addArea = ctx === 'car' ? 'car' : 'home';
     state.addSpace = state.addArea === 'car'
       ? CAR_ZONES[0].id
       : (zoneById(state.addSpace) ? state.addSpace : zoneList()[0].id);
+    const title = ctx === 'car' ? '차 소모품 추가' : ctx === 'routine' ? '세탁·청소 루틴 추가' : '생필품 추가';
+    $('#addTitle').textContent = title;
+    $('#addSheet').setAttribute('aria-label', title);
     $('#addForm').reset();
     $('#fCycle').value = 1;
     $('#fUnit').value = 'month';
@@ -2557,13 +2606,13 @@
     log.unshift(entry);
     log.sort((a,b) => b.at - a.at);
 
-    state.mode = areaOf(it.space);
+    state.mode = itemMode(it);
     state.flashId = it.id;
     if(!opts.keepSheet){
+      state.listMode = itemMode(it);
       state.scope = 'space:' + zoneIdOf(it.space);
-      state.tab = 'home';
-      state.view = 'list';
-      $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
+      state.tab = 'list';
+      $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'list'));
       applyView();
     }
     buildPlan();
@@ -2590,10 +2639,14 @@
   const isRoutine = d => !!d.routine;
 
   function recoPool(cat){
+    const ctx = state.addContext;
     return DEFAULTS.filter(d => {
-      if(d.cat === 'car' && !store.car.enabled) return false;
+      if(d.cat === 'car') return ctx === 'car';
+      if(ctx === 'car') return false;
+      const isR = !!d.routine;
+      if(ctx === 'routine' ? !isR : isR) return false;
       if(cat === 'all') return true;
-      if(cat === 'wash') return isRoutine(d);
+      if(cat === 'wash' || cat === 'clean') return d.routine === cat;
       return d.cat === cat;
     });
   }
@@ -2601,18 +2654,46 @@
   function renderAddWhere(){
     const el = $('#addWhereTxt');
     if(!el) return;
-    el.textContent = store.car.enabled
-      ? '추천 항목은 저마다 정해진 공간으로 들어가요 · 차 소모품은 🚗 ' + (store.car.name || '내 차') + '로'
-      : '차 소모품 7종은 설정 → 내 차에서 차량 관리를 켜면 추천 목록에 나와요';
+    const ctx = state.addContext;
+    if(ctx === 'car') el.textContent = store.car.enabled
+      ? '차 소모품은 🚗 ' + (store.car.name || '내 차') + '의 구역으로 들어가요'
+      : '차량 관리가 꺼져 있어요 · 설정 → 내 차에서 켜면 차 소모품을 넣을 수 있어요';
+    else if(ctx === 'routine') el.textContent = '🧺 세탁·청소 모드에 쌓이고, 공간은 집 평면도의 방을 따라가요';
+    else el.textContent = '🏠 생필품 모드로 들어가요 · 집 공간별 추천에서 골라 보세요';
   }
+
+  const RECO_CATS_BY_CTX = {
+    home: [
+      { key:'all',     label:'전체',      emoji:'🏠' },
+      { key:'bath',    label:'욕실',      emoji:'🚿' },
+      { key:'kitchen', label:'주방',      emoji:'🍳' },
+      { key:'living',  label:'거실/가전', emoji:'🛋️' },
+      { key:'bedroom', label:'침실',      emoji:'🛏️' },
+      { key:'baby',    label:'아기방',    emoji:'🧸' }
+    ],
+    routine: [
+      { key:'all',     label:'전체',      emoji:'🧺' },
+      { key:'wash',    label:'빨래',      emoji:'🧺' },
+      { key:'clean',   label:'청소',      emoji:'🧽' },
+      { key:'bath',    label:'욕실',      emoji:'🚿' },
+      { key:'kitchen', label:'주방',      emoji:'🍳' },
+      { key:'living',  label:'거실/가전', emoji:'🛋️' },
+      { key:'bedroom', label:'침실',      emoji:'🛏️' },
+      { key:'baby',    label:'아기방',    emoji:'🧸' }
+    ],
+    car: [
+      { key:'all',     label:'내 차 소모품', emoji:'🚗' }
+    ]
+  };
 
   function renderReco(){
     const cats = $('#recoCats');
     if(!cats) return;
-    cats.innerHTML = RECO_CATS.map(c => {
-      if(c.key === 'car' && !store.car.enabled) return '';
+    const catList = RECO_CATS_BY_CTX[state.addContext] || RECO_CATS_BY_CTX.home;
+    if(!catList.some(c => c.key === state.recoCat)) state.recoCat = 'all';
+    cats.innerHTML = catList.map(c => {
       const n = recoPool(c.key).length;
-      return '<button class="rcat' + (state.recoCat === c.key ? ' on' : '') + (c.key === 'wash' ? ' wash' : '') + '" ' +
+      return '<button class="rcat' + (state.recoCat === c.key ? ' on' : '') + '" ' +
         'type="button" data-recat="' + c.key + '" aria-pressed="' + (state.recoCat === c.key) + '">' +
         c.emoji + ' ' + c.label + ' ' + n + '</button>';
     }).join('');
@@ -2794,7 +2875,7 @@
     const hint = $('#carHint');
     if(hint){
       hint.textContent = store.car.enabled
-        ? '차 모드는 홈 위쪽 칩에서 열 수 있어요. 끄더라도 등록한 차 소모품과 이력은 지워지지 않고, 다시 켜면 그대로 돌아옵니다.'
+        ? '차 모드는 홈 위쪽 3단 칩(🏠 생필품 · 🧺 세탁·청소 · 🚗 내 차)에서 열 수 있어요. 끄더라도 등록한 차 소모품과 이력은 지워지지 않고, 다시 켜면 그대로 돌아옵니다.'
         : '지금은 꺼져 있어요. 홈의 🚗 칩과 차 모드, 추천 목록의 차 소모품 7종이 모두 숨겨집니다. (등록한 항목은 그대로 보관돼요) · 프로토타입은 처음부터 켜 두었어요.';
     }
   }
@@ -2805,8 +2886,9 @@
     if(!store.car.enabled && state.mode === 'car'){
       state.mode = 'home';
       state.scope = 'all';
-      if(state.view === 'list' && state.scope.indexOf('space:car') === 0) state.view = 'home';
+      if(state.listMode === 'car') state.listMode = 'all';
     }
+    if(!store.car.enabled && state.addContext === 'car') state.addContext = 'home';
     if(!store.car.enabled && state.addArea === 'car') state.addArea = 'home';
     if(!store.car.enabled && state.scope.indexOf('space:car') === 0){ state.scope = 'all'; }
     buildPlan();
@@ -2942,53 +3024,42 @@
      탭
      ========================================================= */
   function applyView(){
-    const homeTab = state.tab === 'home';
-    const routineTab = state.tab === 'routine';
-    const showHome = homeTab && state.view === 'home';
-    const showList = homeTab && state.view === 'list';
-    $('#view-home').hidden = !showHome;
-    $('#view-list').hidden = !showList;
-    $('#view-routine').hidden = !routineTab;
-    $('#view-family').hidden = state.tab !== 'family';
-    $('#view-settings').hidden = state.tab !== 'settings';
-    $('#homeBrand').hidden = !(showHome || routineTab);
-    $('#listBrand').hidden = !showList;
-    $('#openAdd').style.display = (homeTab || routineTab) ? '' : 'none';
+    const tab = state.tab;
+    $('#view-home').hidden = tab !== 'home';
+    $('#view-list').hidden = tab !== 'list';
+    $('#view-family').hidden = tab !== 'family';
+    $('#view-settings').hidden = tab !== 'settings';
+    $('#view-home').classList.toggle('mode-routine', state.mode === 'routine');
+    const goods = $('#homeGoods'), routine = $('#homeRoutine');
+    if(goods) goods.hidden = state.mode === 'routine';
+    if(routine) routine.hidden = state.mode !== 'routine';
+    $('#openAdd').style.display = (tab === 'home' || tab === 'list') ? '' : 'none';
   }
 
-  function goList(scope){
+  /* 홈에서 방·신호등을 누르면 목록 탭으로 그 범위를 열며 넘어간다 */
+  function goList(scope, mode){
+    state.listMode = mode || (state.mode === 'routine' ? 'routine' : state.mode);
     if(scope) state.scope = scope;
     if(state.scope.indexOf('space:') === 0){
       const z = anyZone(state.scope.slice(6));
-      if(z) state.mode = z.area === 'car' ? 'car' : 'home';
+      if(z && z.area === 'car') state.listMode = 'car';
     }
-    state.tab = 'home';
-    state.view = 'list';
-    buildPlan();
-    $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
+    state.tab = 'list';
+    $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'list'));
     applyView();
     renderAll();
-    $('#view-list').scrollTop = 0;
-  }
-
-  function goHome(){
-    state.tab = 'home';
-    state.view = 'home';
-    state.scope = 'all';
-    $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
-    applyView();
-    renderAll();
-    $('#view-home').scrollTop = 0;
+    const v = $('#view-list');
+    if(v) v.scrollTop = 0;
   }
 
   function switchTab(tab){
-    if(tab === 'home' && state.tab === 'home' && state.view === 'list'){ goHome(); return; }
     state.tab = tab;
-    if(tab === 'home') state.view = 'home';
+    if(tab === 'home') state.scope = 'all';
     applyView();
     $$('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     if(tab === 'settings') renderSettings();
-    if(tab === 'routine') renderRoutine();
+    if(tab === 'list') renderList();
+    if(tab === 'home'){ renderEntry(); renderRoutine(); fitPlan(); }
     const v = document.querySelector('.view:not([hidden])');
     if(v) v.scrollTop = 0;
     closeSheets();
@@ -3017,16 +3088,27 @@
     if(t.closest('#closeAdd')){ closeSheets(); return; }
     if(t.closest('#scrim')){ closeSheets(); return; }
 
-    // 🏠 우리 집 ↔ 🚗 내 차 전환
+    // 🏠 생필품 ↔ 🧺 세탁·청소 ↔ 🚗 내 차 전환
     const mchip = t.closest('[data-mode]');
     if(mchip){ setMode(mchip.dataset.mode); return; }
 
-    // 🧺 세탁·청소 루틴 탭 — 필터 / 오늘 완료 체크 / 추가 / 상세
+    // 목록 탭의 모드 범위 칩
+    const lm = t.closest('[data-listmode]');
+    if(lm){
+      state.listMode = lm.dataset.listmode;
+      state.scope = 'all';
+      renderAll();
+      const lv = $('#view-list');
+      if(lv) lv.scrollTop = 0;
+      return;
+    }
+
+    // 🧺 세탁·청소 홈 — 필터 / 오늘 완료 체크 / 추가 / 상세
     const rfilt = t.closest('[data-rt]');
     if(rfilt){ state.rtFilter = rfilt.dataset.rt; renderRoutine(); return; }
     const rdone = t.closest('[data-rt-done]');
     if(rdone){ e.stopPropagation(); completeItem(rdone.dataset.rtDone); return; }
-    if(t.closest('#rtAdd')){ openAdd({ recoCat: 'wash' }); return; }
+    if(t.closest('#rtAdd')){ openAdd({ context:'routine' }); return; }
     const rrow = t.closest('[data-rt-id]');
     if(rrow){ openDetail(rrow.dataset.rtId); return; }
 
@@ -3110,7 +3192,7 @@
     if(seg){ goList('sig:' + seg.dataset.sig); return; }
     if(t.closest('#trafficFoot')){ goList('all'); return; }
 
-    if(t.closest('#btnBack')){ goHome(); return; }
+    if(t.closest('#btnBack')){ switchTab('home'); return; }
 
     // 집 타입 / 방 이름
     if(t.closest('#homeHouseCap')){ openHouseSheet(); return; }
@@ -3132,10 +3214,10 @@
       return;
     }
 
-    // 범위 칩
+    // 범위 칩 (상태·공간) — 이미 켜진 칩을 다시 누르면 전체로
     const chip = t.closest('[data-scope]');
     if(chip){
-      state.scope = chip.dataset.scope;
+      state.scope = (state.scope === chip.dataset.scope) ? 'all' : chip.dataset.scope;
       renderAll();
       $('#view-list').scrollTop = 0;
       return;
@@ -3350,9 +3432,12 @@
     get log(){ return log; },
     get me(){ return state.me; },
     get scope(){ return state.scope; },
-    get view(){ return state.view; },
+    get view(){ return state.tab; },
     get tab(){ return state.tab; },
     get mode(){ return state.mode; },
+    get listMode(){ return state.listMode; },
+    get counts(){ return { home: itemsIn('home').length, routine: itemsIn('routine').length, car: itemsIn('car').length }; },
+    itemMode: it => itemMode(it),
     get house(){ return store.house; },
     get houses(){ return HOUSE_ORDER; },
     get names(){ return store.names; },
@@ -3363,6 +3448,7 @@
     get routine(){ return routineItems().map(it => ({ id:it.id, name:it.name, kind:it.routine, bucket:bucketOf(it).label, d:daysLeft(it), space:it.space, assignee:it.assignee, doneWeek: it.lastReplaced >= startOfWeek(TODAY) })); },
     get rtFilter(){ return state.rtFilter; },
     itemsIn: mode => itemsIn(mode).map(it => it.name),
+    itemsInMode: mode => itemsIn(mode).map(it => it.name),
     zoneOf: spaceOf,
     zoneIdOf: zoneIdOf,
     areaOf: areaOf,
